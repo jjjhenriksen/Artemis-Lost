@@ -255,3 +255,68 @@
   }
   .launch-screen__hud, .launch-screen__manifest { width: 100%; min-width: 0; }
 }
+
+/* Give the film full panel width. Keep the playback controls outside the picture. */
+.resolution-screen {
+  grid-template-columns: minmax(0,1fr);
+  padding: clamp(10px, 2vw, 28px);
+}
+.resolution-screen .resolution-screen__panel {
+  width: min(940px, 100%);
+  min-width: 0;
+  padding: clamp(14px, 2vw, 26px);
+}
+.resolution-screen .resolution-screen__title {
+  margin: 8px 0;
+  font-size: clamp(26px, 4vw, 50px);
+  letter-spacing: .035em;
+}
+.resolution-screen__copy { max-width: none; line-height: 1.45; }
+.ending-film {
+  margin: 16px 0 0;
+  border: 1px solid var(--border-main);
+  background: var(--bg-panel-alt);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.ending-film canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+}
+.ending-film figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 12px 4px;
+  color: var(--text-info);
+  letter-spacing: .11em;
+  font: 12px var(--font-ui);
+  text-transform: uppercase;
+}
+.resolution-screen--defeat .ending-film figcaption { color: var(--text-warn); }
+.ending-film button {
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--text-primary);
+  font: 14px var(--font-ui);
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--border-soft);
+  cursor: pointer;
+}
+.ending-film button:hover { background: var(--bg-card-active); }
+.ending-film button:focus-visible { outline-offset: -4px; }
+.resolution-screen__meta { margin-top: 12px; gap: 6px; }
+.resolution-screen__meta span { padding: 5px 8px; }
+.resolution-screen__summary-grid, .resolution-screen__narration, .resolution-screen__actions { margin-top: 12px; }
+.resolution-screen__actions { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .resolution-screen__summary-grid { grid-template-columns: minmax(0, 1fr); }
+  .resolution-screen__button { flex: 1 1 auto; min-height: 44px; }
+  .ending-film { margin-inline: -9px; }
+  .ending-film figcaption { font-size: 10px; }
+  .ending-film button { font-size: 12px; }
+}

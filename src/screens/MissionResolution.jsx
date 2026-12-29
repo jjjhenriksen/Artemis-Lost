@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import EndingFilm from "../components/EndingFilm.jsx";
 import TelemetryBackdrop from "../components/TelemetryBackdrop.jsx";
 
 const DEFAULT_RESOLUTION_DURATION_MS = 4400;
@@ -12,6 +13,7 @@ export default function MissionResolution({
   onReviewMission,
 }) {
   const [readyToContinue, setReadyToContinue] = useState(false);
+  const screen = useRef(null);
   const mission = worldState?.mission || {};
   const crew = worldState?.crew || [];
   const outcome = mission?.outcome || { status: "active", title: "", summary: "" };
@@ -24,6 +26,7 @@ export default function MissionResolution({
   ].join(" // ");
 
   useEffect(() => {
+    screen.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = window.setTimeout(
       () => setReadyToContinue(true),
@@ -34,6 +37,7 @@ export default function MissionResolution({
 
   return (
     <section
+      ref={screen}
       className={`resolution-screen resolution-screen--${outcome.status}`}
       aria-label="Mission resolution"
     >
@@ -41,12 +45,6 @@ export default function MissionResolution({
       <div className="resolution-screen__sky" aria-hidden="true">
         <div className="resolution-screen__orb resolution-screen__orb--planet" />
         <div className="resolution-screen__orb resolution-screen__orb--horizon" />
-        {isVictory ? (
-          <>
-            <div className="resolution-screen__spray resolution-screen__spray--left" />
-            <div className="resolution-screen__spray resolution-screen__spray--right" />
-          </>
-        ) : null}
       </div>
 
       <div className="resolution-screen__panel panel-boot" style={{ "--boot-delay": "80ms" }}>
@@ -55,6 +53,8 @@ export default function MissionResolution({
         </div>
         <h1 className="resolution-screen__title">{outcome.title || "Mission End"}</h1>
         <p className="resolution-screen__copy">{outcome.summary}</p>
+
+        <EndingFilm victory={isVictory} />
 
         <div className="resolution-screen__meta">
           <span>{mission.id || "ARTEMIS-07"}</span>
@@ -74,44 +74,6 @@ export default function MissionResolution({
               </label>
             );
           })}
-        </div>
-
-        <div className="resolution-screen__sequence" aria-hidden="true">
-          {isVictory ? (
-            <div className="resolution-screen__capsule resolution-screen__capsule--recovery">
-              <div className="resolution-screen__capsule-body" />
-              <div className="resolution-screen__capsule-window" />
-              <div className="resolution-screen__surface" />
-              <div className="resolution-screen__impact-ring" />
-              <div className="resolution-screen__impact-column resolution-screen__impact-column--left" />
-              <div className="resolution-screen__impact-column resolution-screen__impact-column--right" />
-              <div className="resolution-screen__droplets resolution-screen__droplets--left">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="resolution-screen__droplets resolution-screen__droplets--right">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="resolution-screen__capsule-wake" />
-              <div className="resolution-screen__foam resolution-screen__foam--left" />
-              <div className="resolution-screen__foam resolution-screen__foam--right" />
-              <div className="resolution-screen__ripples">
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
-          ) : (
-            <div className="resolution-screen__capsule resolution-screen__capsule--drift">
-              <div className="resolution-screen__capsule-body" />
-              <div className="resolution-screen__capsule-window" />
-              <div className="resolution-screen__capsule-beacon" />
-              <div className="resolution-screen__capsule-trail" />
-            </div>
-          )}
         </div>
 
         <div className="resolution-screen__summary-grid">

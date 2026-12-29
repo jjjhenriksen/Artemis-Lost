@@ -50,21 +50,6 @@
     opacity: 0;
   }
 
-  .resolution-screen__spray,
-  .resolution-screen__capsule--recovery,
-  .resolution-screen__capsule--drift,
-  .resolution-screen__surface,
-  .resolution-screen__capsule-wake,
-  .resolution-screen__foam,
-  .resolution-screen__ripples span,
-  .resolution-screen__impact-ring,
-  .resolution-screen__impact-column,
-  .resolution-screen__droplets,
-  .resolution-screen__droplets span,
-  .resolution-screen__capsule-beacon,
-  .resolution-screen--defeat .resolution-screen__capsule-trail {
-    animation: none;
-  }
 }
 
 @media (max-width: 920px) {
