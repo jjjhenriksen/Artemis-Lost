@@ -152,6 +152,8 @@
 
 .launch-screen__hud { container-type: inline-size; }
 .launch-screen__hud .launch-screen__title {
+  max-width: 100%;
+  overflow-wrap: normal;
   font-size: clamp(16px, 9cqi, 48px);
   letter-spacing: .035em;
   text-wrap: balance;
