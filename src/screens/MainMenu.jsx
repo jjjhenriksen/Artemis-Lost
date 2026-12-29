@@ -1,3 +1,4 @@
+import Relay,{Horizon} from "./Relay.jsx";
 import { useState } from "react";
 import TelemetryBackdrop from "../components/TelemetryBackdrop.jsx";
 
@@ -26,17 +27,21 @@ export default function MainMenu({
   const continueSlot = slots.find((slot) => slot.id === activeSlotId)?.session;
   const [pendingDeleteSlot, setPendingDeleteSlot] = useState(null);
 
+  const [drill,openDrill]=useState(false);
+  if(drill) return <Relay exit={()=>openDrill(false)}/>;
   return (
     <div className="menu-shell">
       <TelemetryBackdrop variant="menu" />
       <div className="menu-panel panel-boot" style={{ "--boot-delay": "40ms" }}>
-        <div className="menu-panel__eyebrow">LUNAR INCIDENT COMMAND</div>
+        <div className="menu-panel__eyebrow">LUNAR INCIDENT COMMAND / REMASTERED</div>
+        <Horizon/>
         <h1 className="menu-panel__title">Artemis Lost</h1>
         <p className="menu-panel__copy">
           Assemble a field crew, review the latest incident records, and take command before the next window closes.
         </p>
 
         <div className="menu-actions">
+          <button className="menu-button menu-button--primary" onClick={()=>openDrill(true)}>Dark side relay · Offline drill</button>
           {onMultiplayer ? <button className="menu-button" onClick={onMultiplayer}>Play co-op</button> : null}
           {hasContinueSlot ? (
             <button className="menu-button menu-button--primary" onClick={onContinue}>

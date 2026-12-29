@@ -1,0 +1,31 @@
+.horizon{display:block;width:100%;border:1px solid #56616a;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+.beacon{animation:pulseBeacon 2s steps(2) infinite}
+.earth{animation:riseEarth 20s ease-in-out alternate infinite}
+}
+@keyframes pulseBeacon{50%{opacity:.2}}
+@keyframes riseEarth{to{transform:translateY(-9px)}}
+.relay{min-height:100dvh;background:repeating-linear-gradient(0deg,#0a1116 0 2px,#091015 2px 4px);color:#f5f0dd;font:15px/1.5 ui-monospace,monospace;padding:clamp(10px,3vw,38px);overflow:auto}
+.relay *{box-sizing:border-box}
+.relay article{max-width:820px;margin:auto}
+.relay header,.relay-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.relay header span{margin-right:auto;letter-spacing:2px;font-size:12px}
+.relay h1,.menu-shell .menu-panel .menu-panel__title{font:900 clamp(30px,6vw,66px)/1 Arial,sans-serif;letter-spacing:-.055em;text-transform:uppercase;margin:20px 0;color:#ffefcf;text-shadow:none}
+.relay h2,.relay strong{font: bold 14px/1.6 monospace;color:#ffb466;text-transform:uppercase;letter-spacing:1px;margin:18px 0 4px}
+.relay p{margin:5px 0}
+.relay button,.menu-shell .menu-button,.app-shell .header-button{font: bold 14px monospace;color:#e6f6ed;background:#20323c;border:1px solid #58717a;border-bottom:3px solid #455661;min-height:44px;padding:10px 14px;border-radius:4px;cursor:pointer}
+.relay button:is(:hover,:focus-visible),.menu-shell .menu-button:is(:hover,:focus-visible),.menu-shell .menu-button--primary{background:#ffb366;color:#081921;border-color:#cf8040}
+.relay small{display:block;margin-top:6px}
+.relay-choices,.relay-crew,.relay-gauges{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));margin:16px 0}
+.relay-crew{font-size:13px;color:#c1d4da;grid-template-columns:1fr 1fr}
+.relay-crew p,.relay-entry{border-top:1px solid #465260;padding-top:8px}
+.relay-gauges{grid-template-columns:repeat(3,1fr);font: bold clamp(12px,2vw,16px) monospace;color:#86eac7;background:#111f26;border:1px solid #3e505b;padding:13px}
+.relay-gauges .low{color:#ff956e}
+.relay-gauges span,.relay-gauges i{display:block;background:#314047;height:7px;margin-top:6px}
+.relay-gauges i{background:currentColor;mask:repeating-linear-gradient(90deg,black 0 8px,transparent 8px 10px)}
+.menu-shell .menu-panel{background:#0e181f;color:#e5ece9;border:1px solid #475761;border-radius:6px;padding:clamp(14px,3vw,32px);max-width:1040px}
+.menu-panel .horizon{max-height:235px;background:#071119}
+.menu-shell .menu-panel :is(.menu-panel__copy,.save-card__body,.save-card__title){color:#c4d4d9}
+.menu-shell .menu-panel :is(.menu-panel__eyebrow,.save-card__label){color:#ffbc72}
+.menu-shell .menu-panel :is(.save-card,.continue-card){background:#14232c;border:1px solid #485864;border-radius:4px}
+.app-shell .bottom-deck__card,.app-shell .sidebar-panel{border-radius:4px}
