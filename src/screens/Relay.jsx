@@ -1,19 +1,31 @@
 import React,{useState} from "react";
 import './relay.css';
 
-export function Horizon(){
- return <svg className="horizon" viewBox="0 0 600 200" aria-hidden="true" shapeRendering="crispEdges">
- <defs><pattern id="dust" width="37" height="17" patternUnits="userSpaceOnUse"><path d="M2 3h4v1H2M28 11h2v2h-2" fill="#c3cbcc" opacity=".4"/></pattern></defs>
- <rect width="600" height="200" fill="#071119"/>
- {Array.from({length:147},(_,i)=><rect key={i} x={(i*i*17+i*31)%599} y={(i*37)%135} width={i%8?1:2} height="1" fill="#fff"/>)}
- <g className="earth"><circle cx="448" cy="65" r="43" fill="#90e6dd"/><path fill="#328697" d="M410 49h29v7h18v11h-12v8h-12v16h-8V70h-15zM443 25h17v9h14v12h-31z"/><path d="M422 35h26m-38 26h37m-11 22h38" stroke="#faf6df" strokeWidth="4"/><path d="M454 22a43 43 0 0 1-22 83Q493 81 454 22" fill="#143043"/></g>
- <path fill="#566471" d="M0 89l52 31 66-12 57 34 88-31 63 16 38-24 66 30 97-52 73 33v86H0"/>
- <path fill="#adb5b3" d="M0 89l52 31-20-4zm118 19 57 34-34-10zm245-5 67 30-41-9zm164-22 73 33-54-12 12 12z"/>
- <path fill="#273741" d="M0 136l89-18 124 30 133-14 114 6 140-21v81H0"/>
- <path fill="#75848a" d="M0 155l180-12 102 15 174-15 144 25v32H0"/>
- <path fill="#182935" d="M0 165l156 14 127-21-52 23 231-10 138-3v32H0"/>
- <rect y="153" width="600" height="47" fill="url(#dust)"/>
- <g transform="translate(120 78)" stroke="#ebeee2" strokeWidth="3" fill="none"><path d="M-49 83l35-47h28l35 47m-105 0h16m80 0h16M0 20V-9m0 10 17-13"/><path fill="#f2a450" stroke="#1a2934" d="M-28 38h56v24h-56z"/><path fill="#cbd3cb" d="M-19 38V19L-8 8H9l10 11v19Z"/><path stroke="#10232c" strokeWidth="8" d="M-15 24h11m8 0h11M0 39v23"/><circle className="beacon" cy="-10" r="3" fill="#ff7642" stroke="none"/></g>
+function Traverse({state}) {
+ const points = [[70,135],[220,57],[384,126],[530,72]];
+ const track = [0,...state.log.map(e=>sites.indexOf(e.name)).filter(i=>i>=0)];
+ return <svg viewBox="0 0 600 200" className="traverse" aria-label={'Traverse: '+track.map(i=>sites[i]).join(' to ')} role="img">
+   <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+     <path d="M30 0H0V30" stroke="#244252" fill="none"/>
+    </pattern>
+   </defs>
+   <rect width="600" height="200" fill="url(#grid)"/>
+   {[[28,15,100],[302,192,88],[490,58,148],[170,132,35],[325,14,58]].map(([x,y,r])=>
+    <g key={x} transform={`translate(${x},${y}) scale(1,.69)`}>
+     {Array.from({length:13},(_,i)=>
+      <polygon key={i} fill="none" stroke="#356073" opacity=".58" points={Array.from({length:101},(_,j)=>{
+       const t=j*Math.PI/50, d=(r-i*r/17)*(1+.1*Math.sin(4*t+x)+.045*Math.cos(9*t+i*.1)+.017*Math.sin(23*t));
+       return [Math.cos(t)*d,Math.sin(t)*d].join(',')
+      }).join(' ')}/>)}
+    </g>)}
+   <polyline points={points.join(' ')} fill="none" stroke="#80a4b3" strokeDasharray="5 6"/>
+   <polyline points={track.map(i=>points[i]).join(' ')} fill="none" stroke="#75f3d6" strokeWidth="3"/>
+   {points.map(([x,y],i)=><g key={i} transform={`translate(${x},${y})`} fill={state.loc===i?'#ffc47b':'#d6edf7'}>
+    {state.loc===i&&<circle r="17" fill="none" stroke="currentColor" className="ping"/>}
+    <circle r="7" stroke="#07141c" strokeWidth="3"/>
+    <text y={i%2?-24:38} textAnchor="middle" fontSize="19" fontWeight="bold" stroke="#07141c" strokeWidth="6" paintOrder="stroke">{sites[i].toUpperCase()}</text>
+   </g>)}
  </svg>
 }
 const sites=['Lander','Ridge','Depot','Crater'];
@@ -59,16 +71,16 @@ export default function Relay({exit}){
  const fix=s.signal&&!s.delay;
  return <main className="relay"><article>
  <header><span>ARTEMIS LOST　/　REMASTERED</span><button aria-pressed={audio} onClick={()=>{if(!audio)chirp();sound(!audio)}}>Audio {audio?'on':'off'}</button>{exit&&<button onClick={exit}>Menu</button>}</header>
- <Horizon/>
+
  <h1>Dark side relay</h1>
- <Panel systems={s}/>
+ <Panel systems={s}/><div className="station"><section><Traverse state={s}/>
  <div aria-live="polite"><h2>MET +{s.log.length*4} MIN　/　{sites[s.loc]}</h2>
- <p>{s.end||'Four crew. One leaking lander. Get a rescue fix from Earth, then reach shelter or launch.'}</p>
+ <p>{s.end||'Aim the relay at Ridge. Wait two orders for Earth’s fix, then enter the Crater shelter or launch from the sealed Lander.'}</p>
  <strong>{s.patch?'Hull sealed':'Leak −5 O₂ per order'}　·　{fix?'Earth: coordinates locked':s.delay?'Awaiting Earth · '+s.delay+' orders':'No fix'}</strong></div>
- {!s.end&&<>
- <div className="relay-crew"><p>ENG / {s.patch?'Hull stable. Save 34 power for ascent.':'Seal the cabin before we fly.'}</p><p>NAV / {!s.signal?'Go straight to the ridge. Aim the relay.':!fix?'Use the delay to reposition.':'Crater shelter needs just 8 power.'}</p><p>MED / {s.o2<40?'Air critical. Take the shortest route.':'I’d shelter rather than risk ascent.'}</p><p>CDR / {s.cell?'Reserve fitted. No second battery.':'Depot has a spare cell. Worth the detour?'}</p></div>
- <div className="relay-choices">{actions(s).map(a=><button key={a[0]} onClick={()=>{if(audio)chirp();set(advance(s,a))}}>{a[0]}<small>−{a[1]+(s.patch?0:5)} O₂ / {a[2]<0?'+':'−'}{Math.abs(a[2])} PWR</small></button>)}</div></>}
- <h2>Flight recorder</h2>
+ </section><aside>{!s.end&&<>
+<h2>Issue order</h2> <div className="relay-choices">{actions(s).map(a=><button key={a[0]} onClick={()=>{if(audio)chirp();set(advance(s,a))}}>{a[0]}<small>−{a[1]+(s.patch?0:5)} O₂ / {a[2]<0?'+':'−'}{Math.abs(a[2])} PWR</small></button>)}</div><h2>Crew channel</h2> <div className="relay-crew"><p>ENG / {s.patch?'Hull stable. Save 34 power for ascent.':'Seal the cabin before we fly.'}</p><p>NAV / {!s.signal?'Go straight to the ridge. Aim the relay.':!fix?'Use the delay to reposition.':'Crater shelter needs just 8 power.'}</p><p>MED / {s.o2<40?'Air critical. Take the shortest route.':'I’d shelter rather than risk ascent.'}</p><p>CDR / {s.cell?'Reserve fitted. No second battery.':'Depot has a spare cell. Worth the detour?'}</p></div>
+</>}
+ </aside></div><h2>Flight recorder</h2>{!s.log.length&&<p>Awaiting first order.</p>}
  {s.log.map((e,i)=><div key={i} className="relay-entry">{String(i+1).padStart(2,'0')}　{e.name} {e.reply?' / Earth replied':''}<span>{e.o2} O₂ · {e.power} PWR</span></div>)}
  <button onClick={()=>set(start)}>Restart drill</button>
  </article></main>

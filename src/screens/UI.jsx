@@ -1,4 +1,3 @@
-import { Panel } from "./Relay.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ActionInput from "../components/ActionInput.jsx";
 import { createBotAction } from "../game/botTurns.js";
@@ -319,7 +318,6 @@ export default function ArtemisLost({
 
       <div className="app-grid">
         <div className="app-grid__narration">
-          <Panel systems={ws.systems}/>
           <NarrationPanel
             text={narration}
             eventLog={ws.eventLog}
