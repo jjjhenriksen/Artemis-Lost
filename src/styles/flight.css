@@ -158,3 +158,100 @@
   letter-spacing: .035em;
   text-wrap: balance;
 }
+
+/* Keep the glass clear: only elapsed time overlays the camera picture. */
+.launch-screen .launch-screen__viewport {
+  display: grid;
+  min-width: 0;
+  min-height: clamp(530px, 73vh, 920px);
+  grid-template-rows: auto minmax(0,1fr) auto;
+  border-radius: 10px;
+  border: 1px solid var(--border-main);
+  background: var(--bg-root);
+}
+.launch-screen .launch-screen__viewport-header {
+  position: static;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 4px 10px;
+  letter-spacing: .09em;
+  line-height: 1.45;
+  font-size: 11px;
+}
+.pad-feed {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pad-feed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg,#00170812 0 1px,transparent 1px 4px);
+  box-shadow: inset 0 0 40px #000c0d88;
+}
+.pad-camera {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.pad-clock {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  color: var(--text-good-strong);
+  background: #051510dd;
+  font: 600 24px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+  padding: 8px 12px;
+  border-left: 2px solid var(--text-info);
+  z-index: 1;
+}
+.pad-data {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border-main);
+  background: var(--bg-panel-alt);
+}
+.pad-data div { padding: 12px 16px; }
+.pad-data div + div { text-align: right; border-left: 1px solid var(--border-soft); }
+.pad-data span {
+  font: 11px var(--font-ui);
+  letter-spacing: .15em;
+  color: var(--text-info);
+  text-transform: uppercase;
+}
+.pad-data strong {
+  display: block;
+  margin-top: 3px;
+  font: 20px var(--font-ui);
+  color: var(--text-primary);
+}
+@media (min-width: 1121px) {
+  .launch-screen {
+    grid-template-columns: minmax(0,1fr) minmax(400px,1.26fr) minmax(0,1fr);
+    padding-bottom: 88px;
+  }
+  .launch-screen .launch-screen__viewport { max-height: none; }
+}
+@media (max-width: 1120px) {
+  .launch-screen { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 14px; }
+  .launch-screen .launch-screen__viewport {
+    grid-row: 1;
+    justify-self: center;
+    width: min(100%, 610px);
+    min-height: clamp(480px, 73svh, 820px);
+  }
+  .launch-screen .launch-screen__actions {
+    grid-row: 2;
+    position: static;
+    justify-self: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .launch-screen__hud, .launch-screen__manifest { width: 100%; min-width: 0; }
+}

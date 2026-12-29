@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import PadCamera from "../components/PadCamera.jsx";
 import TelemetryBackdrop from "../components/TelemetryBackdrop.jsx";
 
 const DEFAULT_COUNTDOWN_STEP_MS = 1000;
@@ -6,17 +7,24 @@ const DEFAULT_ASCENT_DURATION_MS = 7200;
 const REDUCED_MOTION_DURATION_MS = 1200;
 const COUNTDOWN_START = 10;
 
+// The 7.2 s montage compresses the flight after tower clearance.
+function climb(t) {
+  const u = Math.max(0, (t - .3) / .7);
+  return .001 * t ** 2 + .999 * u * u * (3 - 2 * u);
+}
+
 const LAUNCH_STAGES = [
   { time: "T-06", label: "Propellant lines pressurized" },
   { time: "T-03", label: "Crew restraints hard-locked" },
   { time: "T-00", label: "Main engines committed" },
-  { time: "T+04", label: "Vehicle clear of the tower" },
-  { time: "T+11", label: "Insertion burn alignment" },
+  { time: "T+02", label: "Vehicle clear of the tower" },
+  { time: "T+06", label: "Insertion burn alignment" },
 ];
 
 export default function LaunchSequence({ session, slotId, onComplete }) {
   const [readyToContinue, setReadyToContinue] = useState(false);
-  const [countdownValue, setCountdownValue] = useState(COUNTDOWN_START);
+  const startRef = useRef(0);
+  const screenRef = useRef(null);
   const [elapsedMs, setElapsedMs] = useState(0);
   const mission = session?.worldState?.mission || {};
   const crew = session?.worldState?.crew || [];
@@ -46,11 +54,12 @@ export default function LaunchSequence({ session, slotId, onComplete }) {
   );
   const ascentElapsedMs = Math.max(0, elapsedMs - countdownDurationMs);
   const ascentProgress = Math.min(1, ascentElapsedMs / DEFAULT_ASCENT_DURATION_MS);
-  const easedAscentProgress = 1 - (1 - ascentProgress) ** 3;
+  const easedAscentProgress = climb(ascentProgress);
   const altitudeKm = ascentProgress <= 0 ? 0 : 184 * easedAscentProgress;
   const velocityKmPerSecond =
-    ascentProgress <= 0 ? 0 : 7.6 * Math.min(1, 0.12 + ascentProgress * 0.98);
-  const isRocketClearingFrame = readyToContinue || ascentProgress >= 0.965;
+    7.6 * (.04 * ascentProgress + .96 * Math.max(0, (ascentProgress - .3) / .7));
+  const countdownValue = Math.max(0, Math.ceil((countdownDurationMs - elapsedMs) / DEFAULT_COUNTDOWN_STEP_MS));
+  const cameraName = ascentProgress < .29 ? "Pad camera 02" : ascentProgress < .79 ? "Range tracking" : "Orbital view";
   const progressLabel =
     countdownValue > 0
       ? "Final countdown holding the stack on commit"
@@ -61,20 +70,21 @@ export default function LaunchSequence({ session, slotId, onComplete }) {
           : ascentProgress < 0.58
             ? "Guidance locked. Climbing through the upper ascent corridor."
             : ascentProgress < 0.82
-              ? "Ascent profile stabilizing toward insertion."
-              : "Vehicle off camera. Final burn solution settling in.";
+              ? "Boosters separated. Tracking the core toward insertion."
+              : "Orbital view acquired. Final burn solution settling in.";
 
   useEffect(() => {
+    screenRef.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const duration = prefersReducedMotion ? REDUCED_MOTION_DURATION_MS : totalDurationMs;
     const startedAt = window.performance.now();
+    startRef.current = startedAt;
     const timer = window.setTimeout(() => {
       setReadyToContinue(true);
       setElapsedMs(totalDurationMs);
     }, duration);
 
     if (prefersReducedMotion) {
-      setCountdownValue(0);
       setElapsedMs(totalDurationMs);
       return () => window.clearTimeout(timer);
     }
@@ -84,25 +94,15 @@ export default function LaunchSequence({ session, slotId, onComplete }) {
       setElapsedMs(nextElapsed);
     }, 120);
 
-    const countdownTimer = window.setInterval(() => {
-      setCountdownValue((current) => {
-        if (current <= 0) {
-          window.clearInterval(countdownTimer);
-          return 0;
-        }
-        return current - 1;
-      });
-    }, DEFAULT_COUNTDOWN_STEP_MS);
-
     return () => {
       window.clearTimeout(timer);
       window.clearInterval(elapsedTimer);
-      window.clearInterval(countdownTimer);
     };
   }, []);
 
   return (
     <section
+      ref={screenRef}
       className="launch-screen"
       aria-label="Mission launch sequence"
       style={
@@ -124,7 +124,7 @@ export default function LaunchSequence({ session, slotId, onComplete }) {
         <div className="launch-screen__trail launch-screen__trail--right" />
       </div>
 
-        <div className="launch-screen__hud panel-boot" style={{ "--boot-delay": "80ms" }}>
+      <div className="launch-screen__hud panel-boot" style={{ "--boot-delay": "80ms" }}>
         <div className="launch-screen__eyebrow">LAUNCH COMMIT</div>
         <h1 className="launch-screen__title">{mission.name || "Artemis Lost"}</h1>
         <p className="launch-screen__copy">
@@ -147,76 +147,24 @@ export default function LaunchSequence({ session, slotId, onComplete }) {
 
       <div className="launch-screen__viewport panel-boot" style={{ "--boot-delay": "180ms" }}>
         <div className="launch-screen__viewport-header">
-          <span>Launch feed // pad camera 02</span>
+          <span>Launch feed // {cameraName}</span>
           <span>Range link nominal</span>
         </div>
-        <div className="launch-screen__viewport-frame" aria-hidden="true">
-          <span className="launch-screen__viewport-corner launch-screen__viewport-corner--tl" />
-          <span className="launch-screen__viewport-corner launch-screen__viewport-corner--tr" />
-          <span className="launch-screen__viewport-corner launch-screen__viewport-corner--bl" />
-          <span className="launch-screen__viewport-corner launch-screen__viewport-corner--br" />
-          <div className="launch-screen__viewport-grid" />
+        <div className="pad-feed">
+          <PadCamera startRef={startRef} countdownMs={countdownDurationMs} ascentMs={DEFAULT_ASCENT_DURATION_MS} />
+          <div className="pad-clock" role="timer">
+            {countdownValue > 0
+              ? `T−${String(countdownValue).padStart(2, "0")}`
+              : `T+${String(Math.floor(ascentElapsedMs / 1000)).padStart(2, "0")}`}
+          </div>
         </div>
-        {!readyToContinue ? (
-          <div
-            className="launch-screen__countdown"
-            aria-live="polite"
-          >
-            <span
-              className="launch-screen__countdown-value"
-              style={{
-                animationName:
-                  countdownValue % 2 === 0
-                    ? "launchCountdownPulseA"
-                    : "launchCountdownPulseB",
-              }}
-            >
-              {countdownValue}
-            </span>
-          </div>
-        ) : null}
-        <div
-          className={`launch-pad${isRocketClearingFrame ? " launch-pad--complete" : ""}`}
-          aria-hidden="true"
-        >
-          <div className="launch-pad__halo" />
-          <div className="launch-pad__shockwave" />
-          <div className="launch-pad__tower launch-pad__tower--left" />
-          <div className="launch-pad__tower launch-pad__tower--right" />
-          <div className="launch-pad__service-arm" />
-          <div className="launch-pad__smoke launch-pad__smoke--one" />
-          <div className="launch-pad__smoke launch-pad__smoke--two" />
-          <div className="launch-pad__smoke launch-pad__smoke--three" />
-
-          <div className="rocket">
-            <div className="rocket__contrail" />
-            <div className="rocket__body">
-              <div className="rocket__tip" />
-              <div className="rocket__spine" />
-              <div className="rocket__band rocket__band--top" />
-              <div className="rocket__band rocket__band--mid" />
-              <div className="rocket__band rocket__band--low" />
-              <div className="rocket__wing rocket__wing--left" />
-              <div className="rocket__wing rocket__wing--right" />
-              <div className="rocket__engine" />
-            </div>
-            <div className="rocket__flame rocket__flame--core" />
-            <div className="rocket__flame rocket__flame--glow" />
-          </div>
-
-          <div className="launch-pad__ground" />
-          <div className="launch-pad__readout launch-pad__readout--left">
-            <span>Altitude</span>
-            <strong>{altitudeKm.toFixed(1)} km</strong>
-          </div>
-          <div className="launch-pad__readout launch-pad__readout--right">
-            <span>Velocity</span>
-            <strong>{velocityKmPerSecond.toFixed(1)} km/s</strong>
-          </div>
+        <div className="pad-data">
+          <div><span>Altitude</span><strong>{altitudeKm < 1 ? Math.round(altitudeKm*1000) + " m" : altitudeKm.toFixed(1) + " km"}</strong></div>
+          <div><span>Velocity</span><strong>{velocityKmPerSecond < 1 ? Math.round(velocityKmPerSecond*1000) + " m/s" : velocityKmPerSecond.toFixed(1) + " km/s"}</strong></div>
         </div>
       </div>
 
-        <div className="launch-screen__manifest panel-boot" style={{ "--boot-delay": "280ms" }}>
+      <div className="launch-screen__manifest panel-boot" style={{ "--boot-delay": "280ms" }}>
         <div className="launch-screen__manifest-title">Crew manifest</div>
         <div className="launch-screen__manifest-list">
           {roster.map((member) => (
@@ -241,12 +189,14 @@ export default function LaunchSequence({ session, slotId, onComplete }) {
         </div>
         <svg className="ascent-plot" viewBox="0 0 300 48" preserveAspectRatio="none"
           role="img" aria-label={`Ascent: ${altitudeKm.toFixed(1)} km at ${velocityKmPerSecond.toFixed(1)} km/s`}>
-          <path d="M4 44 C101.33 4 198.67 4 296 4" stroke="currentColor"
+          <polyline points={Array.from({ length: 49 }, (_, i) =>
+            `${4 + 292 * i / 48},${44 - 40 * climb(i / 48)}`
+          ).join(" ")} stroke="currentColor"
             strokeDasharray="3 4" opacity=".4" fill="none" />
           <polyline fill="none" stroke="currentColor" strokeWidth="2"
             points={Array.from({ length: 49 }, (_, index) => {
               const t = ascentProgress * index / 48;
-              return `${4 + 292 * t},${4 + 40 * (1 - t) ** 3}`;
+              return `${4 + 292 * t},${44 - 40 * climb(t)}`;
             }).join(" ")} />
           <circle cx={4 + 292 * ascentProgress} cy={44 - 40 * altitudeKm / 184}
             r="3" fill="var(--text-primary)" />
