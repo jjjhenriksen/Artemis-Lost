@@ -9,9 +9,9 @@ function paint(ctx) {
     ctx.fillRect(Math.floor(x), Math.floor(y), w, h);
   };
   const sky = ctx.createLinearGradient(0, 0, 0, 126);
-  sky.addColorStop(0, "#030810");
-  sky.addColorStop(.72, "#10243a");
-  sky.addColorStop(1, "#60889a");
+  sky.addColorStop(0, "#020905");
+  sky.addColorStop(.72, "#0b2a1d");
+  sky.addColorStop(1, "#74b594");
   block(0, 0, 600, 200, sky);
   for (let n = 0; n < 480; n++) {
     const x = roll() * 600, y = roll() * 120;
@@ -22,9 +22,9 @@ function paint(ctx) {
     }
   }
   const glow = ctx.createRadialGradient(449, 65, 41, 449, 65, 87);
-  glow.addColorStop(0, "#65d8ff91");
-  glow.addColorStop(.2, "#3590c236");
-  glow.addColorStop(1, "#2381aa00");
+  glow.addColorStop(0, "#74ddb098");
+  glow.addColorStop(.2, "#28986436");
+  glow.addColorStop(1, "#28aa7500");
   block(355, 0, 190, 160, glow);
   for (let y = -43; y <= 43; y++) {
     for (let x = -43; x <= 43; x++) {
@@ -33,16 +33,16 @@ function paint(ctx) {
       const sun = (x - y * .67 - z * .43) / 43;
       const cloud = Math.sin(y*.74 + Math.sin(x*.16) + x*.18) +
         Math.cos(x*.21 + y*.3) + roll()*.9;
-      const sea = cloud > 1.32 ? "#e3f7fa" : cloud > .86 ? "#94cdd6" :
-        Math.sin(x*.19 + y*.05) + Math.cos(y*.25) > .9 ? "#449998" : "#306897";
-      block(449+x, 65+y, 1, 1, sun < -.09 ? "#091727" :
-        sun < roll()*.13 ? "#143653" : z < 12 ? "#b9faff" : sea);
+      const sea = cloud > 1.32 ? "#e3f7fa" : cloud > .86 ? "#95ecbc" :
+        Math.sin(x*.19 + y*.05) + Math.cos(y*.25) > .9 ? "#449998" : "#2d6a4f";
+      block(449+x, 65+y, 1, 1, sun < -.09 ? "#05160f" :
+        sun < roll()*.13 ? "#125338" : z < 12 ? "#defbe8" : sea);
     }
   }
   // Sun-facing scree, deep shadow and progressively coarser foreground strata.
   const layers = [
-    [124, 20, "#34475c", "#8797a6"], [139, 17, "#1d3043", "#596b7e"],
-    [155, 5, "#566172", "#c0bfb7"], [181, 10, "#111d2d", "#364456"],
+    [124, 20, "#30483f", "#92ac99"], [139, 17, "#152e24", "#547563"],
+    [155, 5, "#516957", "#c6d5bc"], [181, 10, "#0b1b12", "#314e3b"],
   ];
   layers.forEach(([height, relief, shade, light], i) => {
     let jitter = 0, last = height;

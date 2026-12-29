@@ -1,12 +1,3 @@
-/* Keep the other selectable palettes and the original failure states intact. */
-:root:not([data-theme]), :root[data-theme="artemis"], :root[data-theme="artemis-dark"] {
-  --text-primary: #fff3da;
-  --text-info: #ffc378;
-  --text-dim: #9db6c7;
-  --text-good: #8cf2cb;
-  --border-main: #385060;
-  --accent-cyan: #91ecdc;
-}
 .menu-shell { grid-template-columns: minmax(0, 1fr); }
 .menu-panel, .creator-panel, .resolution-screen__panel, .launch-screen__hud {
   border-radius: 7px;
@@ -19,13 +10,13 @@
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  background: #071322;
+  background: var(--bg-root);
   padding: clamp(16px, 3vw, 38px);
   min-height: clamp(200px, 22vw, 320px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-bottom: 1px solid #688598;
+  border-bottom: 1px solid var(--border-main);
   margin-bottom: 20px;
 }
 .lunar-vista, .mission-art::before {
@@ -41,10 +32,10 @@
 .mission-art::before {
   content: "";
   z-index: -1;
-  background: linear-gradient(90deg,#030912f5, #061021bb 31%, transparent 54%);
+  background: linear-gradient(90deg,#030b07f5, #061009bb 31%, transparent 54%);
 }
 .mission-art .menu-panel__eyebrow {
-  color: #ffc578;
+  color: var(--text-info);
   letter-spacing: .15em;
   font-weight: bold;
   line-height: 1.5;
@@ -56,8 +47,8 @@
   max-width: 8ch;
   line-height: .94;
   margin: 0;
-  color: #fff4dc;
-  text-shadow: 0 3px 14px #040d16;
+  color: var(--text-primary);
+  text-shadow: 0 3px 14px #040b07;
 }
 .creator-panel .mission-art { min-height: 150px; padding-block: 20px; }
 .creator-panel .menu-panel__title { font-size: clamp(30px, 4vw, 52px); }
@@ -67,13 +58,33 @@
   border-radius: 5px;
 }
 .menu-shell .menu-button { min-height: 44px; }
-.menu-shell .menu-button--primary {
-  background: #ffbf70;
-  color: #101927;
-  border: 1px solid #ffdc9b;
-  font-weight: bold;
+.menu-shell .menu-button--primary { font-weight: bold; }
+.menu-shell .save-card:is(:hover,:focus-within) {
+  border-color: var(--border-good);
+  box-shadow: inset 3px 0 var(--text-info);
 }
-.menu-shell .menu-button--primary:hover { background: #ffda9b; }
+:is(.menu-shell,.app-shell,.launch-screen,.resolution-screen) :focus-visible {
+  outline: 2px solid var(--text-good);
+  outline-offset: 3px;
+}
+.mission-art::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #0017071a 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+  z-index: -1;
+}
+.ascent-plot {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 8px 0;
+  color: var(--text-info);
+  background: repeating-linear-gradient(90deg,var(--grid-line) 0 1px,transparent 1px 10%),
+    repeating-linear-gradient(0deg,var(--grid-line) 0 1px,transparent 1px 12px),var(--bg-panel-alt);
+}
 .status-strip { align-items: center; flex-wrap: wrap; }
 .status-strip .status-strip__item { border-radius: 3px; letter-spacing: .06em; font-size: 12px; }
 .system-level {
@@ -115,7 +126,7 @@
     padding: 14px;
   }
   .mission-art .lunar-vista { object-position: 61% 50%; }
-  .mission-art::before { background: linear-gradient(0deg,#020810 0%,#040b18c4 30%, transparent 63%); }
+  .mission-art::before { background: linear-gradient(0deg,#030b07 0%,#061009c4 30%, transparent 63%); }
   .mission-art .menu-panel__title { max-width: none; font-size: clamp(21px,8vw,36px); }
   .mission-art .menu-panel__eyebrow { font-size: 10px; letter-spacing: .08em; }
   .menu-panel, .creator-panel { padding: 12px; }
@@ -137,4 +148,11 @@
   .menu-panel .slot-actions { flex-wrap: wrap; }
   .mission-art .lunar-vista { object-position: 70% 50%; }
   .final-readings { gap: 6px; font-size: 12px; }
+}
+
+.launch-screen__hud { container-type: inline-size; }
+.launch-screen__hud .launch-screen__title {
+  font-size: clamp(22px, 12cqi, 56px);
+  letter-spacing: .035em;
+  text-wrap: balance;
 }

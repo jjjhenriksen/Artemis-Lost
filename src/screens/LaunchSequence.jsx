@@ -239,6 +239,19 @@ export default function LaunchSequence({ session, slotId, onComplete }) {
             </div>
           ))}
         </div>
+        <svg className="ascent-plot" viewBox="0 0 300 48" preserveAspectRatio="none"
+          role="img" aria-label={`Ascent: ${altitudeKm.toFixed(1)} km at ${velocityKmPerSecond.toFixed(1)} km/s`}>
+          <path d="M4 44 C101.33 4 198.67 4 296 4" stroke="currentColor"
+            strokeDasharray="3 4" opacity=".4" fill="none" />
+          <polyline fill="none" stroke="currentColor" strokeWidth="2"
+            points={Array.from({ length: 49 }, (_, index) => {
+              const t = ascentProgress * index / 48;
+              return `${4 + 292 * t},${4 + 40 * (1 - t) ** 3}`;
+            }).join(" ")} />
+          <circle cx={4 + 292 * ascentProgress} cy={44 - 40 * altitudeKm / 184}
+            r="3" fill="var(--text-primary)" />
+          <path d={`M4 47 h${292 * velocityKmPerSecond / 7.6}`} stroke="var(--text-good)" strokeWidth="2" />
+        </svg>
         <div className="launch-screen__progress">
           <div className="launch-screen__progress-label">
             {progressLabel}
