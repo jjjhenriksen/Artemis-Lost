@@ -62,6 +62,20 @@ export default function MissionResolution({
           <span>{slotId || "berth-1"}</span>
         </div>
 
+        <div className="final-readings" role="group" aria-label="Final telemetry">
+          {["o2", "power", "comms"].map((key) => {
+            const value = worldState?.systems?.[key];
+            if (!Number.isFinite(value)) return null;
+            return (
+              <label key={key}>
+                {key.toUpperCase()} {value}%
+                <meter className="system-level" min="0" max="100" optimum="100"
+                  low={key === "comms" ? 50 : 80} value={value} />
+              </label>
+            );
+          })}
+        </div>
+
         <div className="resolution-screen__sequence" aria-hidden="true">
           {isVictory ? (
             <div className="resolution-screen__capsule resolution-screen__capsule--recovery">

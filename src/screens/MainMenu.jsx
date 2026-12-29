@@ -1,3 +1,4 @@
+import LunarVista from "../components/LunarVista.jsx";
 import Relay from "./Relay.jsx";
 import { useState } from "react";
 import TelemetryBackdrop from "../components/TelemetryBackdrop.jsx";
@@ -33,8 +34,11 @@ export default function MainMenu({
     <div className="menu-shell">
       <TelemetryBackdrop variant="menu" />
       <div className="menu-panel panel-boot" style={{ "--boot-delay": "40ms" }}>
-        <div className="menu-panel__eyebrow">LUNAR INCIDENT COMMAND / REMASTERED</div>
-        <h1 className="menu-panel__title">Artemis Lost</h1>
+        <header className="mission-art">
+          <LunarVista />
+          <div className="menu-panel__eyebrow">LUNAR INCIDENT COMMAND / REMASTERED</div>
+          <h1 className="menu-panel__title">Artemis Lost</h1>
+        </header>
         <p className="menu-panel__copy">
           Assemble a field crew, review the latest incident records, and take command before the next window closes.
         </p>

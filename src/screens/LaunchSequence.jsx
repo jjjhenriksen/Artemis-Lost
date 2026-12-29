@@ -115,6 +115,7 @@ export default function LaunchSequence({ session, slotId, onComplete }) {
     >
       <TelemetryBackdrop variant="launch" />
       <div className="launch-screen__sky" aria-hidden="true">
+        <div className="ignition-light" style={{ opacity: Math.sin(ascentProgress * Math.PI) }} />
         <div className="launch-screen__stars launch-screen__stars--near" />
         <div className="launch-screen__stars launch-screen__stars--far" />
         <div className="launch-screen__planet" />

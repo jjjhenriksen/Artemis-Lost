@@ -1,0 +1,140 @@
+/* Keep the other selectable palettes and the original failure states intact. */
+:root:not([data-theme]), :root[data-theme="artemis"], :root[data-theme="artemis-dark"] {
+  --text-primary: #fff3da;
+  --text-info: #ffc378;
+  --text-dim: #9db6c7;
+  --text-good: #8cf2cb;
+  --border-main: #385060;
+  --accent-cyan: #91ecdc;
+}
+.menu-shell { grid-template-columns: minmax(0, 1fr); }
+.menu-panel, .creator-panel, .resolution-screen__panel, .launch-screen__hud {
+  border-radius: 7px;
+  border-top: 2px solid var(--text-info);
+  padding: clamp(16px, 2vw, 30px);
+  min-width: 0;
+}
+.menu-panel { max-width: 980px; }
+.mission-art {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #071322;
+  padding: clamp(16px, 3vw, 38px);
+  min-height: clamp(200px, 22vw, 320px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid #688598;
+  margin-bottom: 20px;
+}
+.lunar-vista, .mission-art::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 52%;
+  image-rendering: pixelated;
+  z-index: -2;
+}
+.mission-art::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg,#030912f5, #061021bb 31%, transparent 54%);
+}
+.mission-art .menu-panel__eyebrow {
+  color: #ffc578;
+  letter-spacing: .15em;
+  font-weight: bold;
+  line-height: 1.5;
+}
+.mission-art .menu-panel__title {
+  font-size: clamp(44px, 6vw, 88px);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  max-width: 8ch;
+  line-height: .94;
+  margin: 0;
+  color: #fff4dc;
+  text-shadow: 0 3px 14px #040d16;
+}
+.creator-panel .mission-art { min-height: 150px; padding-block: 20px; }
+.creator-panel .menu-panel__title { font-size: clamp(30px, 4vw, 52px); }
+.creator-panel .lunar-vista { object-position: 70% 45%; }
+.menu-shell :is(.menu-button,.save-card,.creator-slot,.creator-seed),
+.app-shell :is(.app-header,.header-button,.narration-panel,.sidebar-panel,.action-input,.bottom-deck__card) {
+  border-radius: 5px;
+}
+.menu-shell .menu-button { min-height: 44px; }
+.menu-shell .menu-button--primary {
+  background: #ffbf70;
+  color: #101927;
+  border: 1px solid #ffdc9b;
+  font-weight: bold;
+}
+.menu-shell .menu-button--primary:hover { background: #ffda9b; }
+.status-strip { align-items: center; flex-wrap: wrap; }
+.status-strip .status-strip__item { border-radius: 3px; letter-spacing: .06em; font-size: 12px; }
+.system-level {
+  display: block;
+  width: 100%;
+  min-width: 56px;
+  height: 9px;
+  margin-top: 3px;
+  mask-image: repeating-linear-gradient(90deg, black 0 5px, transparent 5px 7px);
+}
+.system-level::-webkit-meter-bar { background: var(--border-main); border: none; }
+.system-level::-webkit-meter-optimum-value { background: var(--text-good); }
+.system-level::-webkit-meter-suboptimum-value { background: var(--text-warn); }
+.app-shell .narration-panel__body { line-height: 1.65; font-size: clamp(16px,1.25vw,20px); }
+.launch-screen__title, .resolution-screen__title, .app-header__title {
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.resolution-screen__panel { border-top-color: var(--text-warn); }
+.resolution-screen--victory .resolution-screen__panel { border-top-color: var(--text-good); }
+@media (prefers-reduced-motion: no-preference) {
+  .ignition-light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at bottom, #ffde9e 0%, #ff8b3255 32%, transparent 70%);
+  }
+  .lunar-vista { animation: orbit-acquire 2.4s ease-out both; }
+  @keyframes orbit-acquire {
+    from { transform: scale(1.055); filter: brightness(.38); }
+    to { transform: scale(1); filter: brightness(1); }
+  }
+}
+@media (max-width: 650px) {
+  .menu-shell { padding: 10px; }
+  .mission-art, .creator-panel .mission-art {
+    min-height: 235px;
+    justify-content: flex-end;
+    padding: 14px;
+  }
+  .mission-art .lunar-vista { object-position: 61% 50%; }
+  .mission-art::before { background: linear-gradient(0deg,#020810 0%,#040b18c4 30%, transparent 63%); }
+  .mission-art .menu-panel__title { max-width: none; font-size: clamp(21px,8vw,36px); }
+  .mission-art .menu-panel__eyebrow { font-size: 10px; letter-spacing: .08em; }
+  .menu-panel, .creator-panel { padding: 12px; }
+  .menu-shell .menu-button, .app-header__controls { max-width: 100%; }
+}
+.menu-panel .slot-grid { margin-bottom: 16px; }
+.final-readings {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin: 16px 0;
+  color: var(--text-good);
+  font: 14px var(--font-ui);
+}
+.final-readings meter { width: 100%; }
+@media (max-width: 700px) {
+  .menu-panel .slot-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .menu-panel .save-card { min-width: 0; overflow-wrap: anywhere; }
+  .menu-panel .slot-actions { flex-wrap: wrap; }
+  .mission-art .lunar-vista { object-position: 70% 50%; }
+  .final-readings { gap: 6px; font-size: 12px; }
+}

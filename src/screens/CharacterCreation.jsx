@@ -1,3 +1,4 @@
+import LunarVista from "../components/LunarVista.jsx";
 import { useMemo, useState } from "react";
 import TelemetryBackdrop from "../components/TelemetryBackdrop.jsx";
 import {
@@ -100,8 +101,11 @@ export default function CharacterCreation({
     <div className="menu-shell">
       <TelemetryBackdrop variant="creator" />
       <form className="creator-panel panel-boot" style={{ "--boot-delay": "40ms" }} onSubmit={handleSubmit}>
-        <div className="menu-panel__eyebrow">CREW ASSEMBLY</div>
-        <h1 className="menu-panel__title">Crew Assembly</h1>
+        <header className="mission-art">
+          <LunarVista />
+          <div className="menu-panel__eyebrow">CREW ASSEMBLY</div>
+          <h1 className="menu-panel__title">Crew Assembly</h1>
+        </header>
         <p className="menu-panel__copy">
           Lock in who is riding this operation before the hatch seals. The crew you choose will carry the whole mission.
         </p>

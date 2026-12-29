@@ -11,14 +11,14 @@ function CrewStatusBar({ mission, systems, uiState }) {
 
   const statusItems = [
     { label: "MET", val: mission.met, warn: false },
-    { label: "O2", val: `${systems.o2}%`, warn: systems.o2 < 80 },
+    { label: "O2", level: systems.o2, val: `${systems.o2}%`, warn: systems.o2 < 80 },
     {
-      label: "PWR",
+      label: "PWR", level: systems.power,
       val: systems.power > 90 ? "NOMINAL" : `${systems.power}%`,
       warn: systems.power < 80,
     },
     {
-      label: "COMMS",
+      label: "COMMS", level: systems.comms,
       val: systems.comms < 50 ? "DEGRADED" : "NOMINAL",
       warn: systems.comms < 50,
     },
@@ -64,6 +64,11 @@ function CrewStatusBar({ mission, systems, uiState }) {
           >
             {item.val}
           </span>
+          {Number.isFinite(item.level) && (
+            <meter className="system-level" aria-label={item.label + " level"}
+              min="0" max="100" low={item.label === "COMMS" ? 50 : 80}
+              optimum="100" value={item.level} />
+          )}
         </div>
       ))}
     </div>
