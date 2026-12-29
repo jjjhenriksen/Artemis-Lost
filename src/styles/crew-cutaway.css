@@ -6,9 +6,10 @@
   padding: 18px;
   background: radial-gradient(ellipse at 70% 50%, #12342c, #030e0a 70%);
 }
-.crew-deck .menu-panel__title {
+.mission-art.crew-deck .menu-panel__title {
   font-size: clamp(27px, 4vw, 52px);
-  max-width: 8ch;
+  max-width: 100%;
+  text-wrap: balance;
 }
 .crew-cutaway {
   min-width: 0;

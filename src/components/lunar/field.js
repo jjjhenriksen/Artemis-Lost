@@ -13,26 +13,26 @@ function rover(c, x, y, power, comms) {
   c.save();
   c.translate(x,y);
   for (let i=0;i<35;i++) {
-    pixel(c,-34-i*4,i*.23-2,2,1,"#122b28");
-    pixel(c,-37-i*4,i*.23-6,2,1,"#122b28");
+    pixel(c,-34-i*4,i*.23-2,2,1,"#12291c");
+    pixel(c,-37-i*4,i*.23-6,2,1,"#12291c");
   }
-  pixel(c,-60,-1,93,3,"#091515");
+  pixel(c,-60,-1,93,3,"#09140e");
   line(c,-20,-14,-20,-45,"#e4e3bb",2);
   antenna(c,-20,-41,comms < 40 ? 1.15 : -.43,.7);
   pixel(c,-28,-19,57,10,"#c7be90");
   pixel(c,-30,-14,61,4,"#383e3e");
   pixel(c,-12,-31,31,17,"#d9e4cf");
   pixel(c,-9,-33,22,3,"#ecebd6");
-  pixel(c,-11,-28,30,9,"#1f5355");
+  pixel(c,-11,-28,30,9,"#205236");
   for(const i of [-10,0,10]) {
-    pixel(c,i,-28,2,10,"#131e21");
-    pixel(c,i+2,-27,6,2,power>20 ? "#9fd7c7" : "#223636");
+    pixel(c,i,-28,2,10,"#132019");
+    pixel(c,i+2,-27,6,2,power>20 ? "#9fd7c7" : "#22342a");
   }
   pixel(c,-12,-18,36,3,"#fd9e46");
   for (let i=0;i<3;i++) {
     const dx=i*22-22;
     line(c,dx,-8,dx+6,-15,"#aab599",2);
-    for(const [r,color] of [[7,"#051518"],[4,"#9aaca3"],[2,"#313d42"]]) {
+    for(const [r,color] of [[7,"#05170e"],[4,"#9aaca3"],[2,"#314038"]]) {
       c.fillStyle=color;
       c.beginPath();
       c.arc(dx,-6,r,0,Math.PI*2);
@@ -53,16 +53,16 @@ function ice(c, random) {
     const h=10+random()*33;
     for(let i=0;i<h;i++) {
       const edge=x-i*.35;
-      pixel(c,edge,105-i,Math.ceil((h-i)*.32),1,"#b8ffff");
-      pixel(c,edge+2,105-i,Math.ceil((h-i)*.18),1,"#437e93");
+      pixel(c,edge,105-i,Math.ceil((h-i)*.32),1,"#b9f5d4");
+      pixel(c,edge+2,105-i,Math.ceil((h-i)*.18),1,"#448e69");
     }
   }
   for(const x of [129,201]) {
     for(let i=0;i<780;i++) {
       const h=random()*71;
-      pixel(c,x+h*.22+(random()-.5)*(6+h*.6),101-h,1,2,"#b8f6f645");
+      pixel(c,x+h*.22+(random()-.5)*(6+h*.6),101-h,1,2,"#b2f3cf45");
     }
-    glow(c,x,101,24,"#a2fffa");
+    glow(c,x,101,24,"#a6f3c7");
   }
 }
 
@@ -80,9 +80,9 @@ function glass(c, random) {
     const x=61+random()*194, h=6+random()*65;
     for(let y=0;y<h;y++) {
       const edge=x+y*.32;
-      pixel(c,edge,108-y,Math.ceil((h-y)*.32),1,"#0a1122");
+      pixel(c,edge,108-y,Math.ceil((h-y)*.32),1,"#08180e");
       pixel(c,edge,108-y,1,1,"#f9ad90");
-      pixel(c,edge+1,108-y,Math.ceil((h-y)*.085),1,"#644366");
+      pixel(c,edge+1,108-y,Math.ceil((h-y)*.085),1,"#40694e");
     }
   }
   for(let i=0;i<54;i++) {
@@ -94,7 +94,7 @@ function glass(c, random) {
 
 function crater(c, random) {
   for(let i=0;i<22;i++) {
-    c.fillStyle=["#8faaa0","#485c55","#1c3234","#0c2025","#061619"][Math.min(4,Math.floor(i/3))];
+    c.fillStyle=["#8faaa0","#485c55","#1c3226","#0c2418","#06180f"][Math.min(4,Math.floor(i/3))];
     c.beginPath();
     c.ellipse(155,96+i*.18,113-i*2,16-i*.32,0,0,Math.PI*2);
     c.fill();
@@ -111,11 +111,11 @@ export function paintField(c, terrain, systems, danger) {
   const random=dice(1707);
   const frozen=terrain==="cryovent-whisper";
   const broken=terrain==="blackglass-breach";
-  sky(c, random, frozen ? "#95e1ef" : broken ? "#ffbd91" : "#8cb9a0");
+  sky(c, random, frozen ? "#a7f8ca" : broken ? "#b0c78d" : "#8cb9a0");
   earth(c,broken ? 257 : 62,32,broken ? 14 : 21);
-  ridge(c,random,73,broken ? 34 : 21,"#203839",frozen ? "#d1f6ff" : "#96ada2",frozen ? 4 : 1);
-  ridge(c,random,87,11,"#122529","#4b7166",broken ? 3 : 0);
-  ridge(c,random,102,5,broken ? "#443746" : frozen ? "#466978" : "#435a52","#afbea4",2);
+  ridge(c,random,73,broken ? 34 : 21,"#20372a",frozen ? "#cef8e3" : "#96ada2",frozen ? 4 : 1);
+  ridge(c,random,87,11,"#12281c","#4b7166",broken ? 3 : 0);
+  ridge(c,random,102,5,broken ? "#28382e" : frozen ? "#46745d" : "#435a52","#afbea4",2);
   if(frozen) ice(c,random);
   else if(broken) glass(c,random);
   else if(terrain==="buried-array") array(c);
@@ -131,7 +131,7 @@ export function paintField(c, terrain, systems, danger) {
     }
   }
   rover(c,281,127,power,systems.comms);
-  ridge(c,random,141,8,"#071617","#30463e",3);
+  ridge(c,random,141,8,"#07160e","#30463e",3);
   rocks(c,random,140,72);
   if(systems.comms < 40) {
     for(let j=0; j<Math.ceil((40-systems.comms)/4); j++) {

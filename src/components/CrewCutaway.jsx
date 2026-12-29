@@ -11,7 +11,7 @@ const traces = [
 function Station({ index, status }) {
   return (
     <g className={`crew-bay crew-bay--${status}`} transform={`translate(${106 + index * 48} 57)`}>
-      <rect width="45" height="49" fill="#071513" />
+      <rect width="45" height="49" fill="#07140d" />
       <rect width="45" height="49" fill="currentColor" opacity=".09" />
       <path d="M1 1h43v2H1zm2 43h39v2H3z" fill="currentColor" />
       <rect x="4" y="6" width="25" height="11" fill="#05120e" stroke="currentColor" />
@@ -50,8 +50,8 @@ export default function CrewCutaway({ roles, profiles, selectedRole }) {
         {/* Folded solar wings and feed lines. */}
         {[10, 110].map(y => (
           <g key={y} transform={`translate(0 ${y})`}>
-            <rect x="40" width="39" height="20" fill="#102f37" stroke="#729d8c" />
-            <path d="M49 0v20m10-20v20M69 0v20M40 10h39" stroke="#47797b" />
+            <rect x="40" width="39" height="20" fill="#113522" stroke="#729d8c" />
+            <path d="M49 0v20m10-20v20M69 0v20M40 10h39" stroke="#47775d" />
             <rect x="57" y={y === 10 ? 20 : -17} width="5" height="17" fill="#bd9557" />
           </g>
         ))}
@@ -59,7 +59,7 @@ export default function CrewCutaway({ roles, profiles, selectedRole }) {
         {[56, 82].map(y => (
           <g key={y} transform={`translate(12 ${y})`}>
             <path d="M0 0l19 5h10v12H19L0 22z" fill="#76948b" />
-            <path d="M0 4l19 4h9v6H19L0 18z" fill="#284342" />
+            <path d="M0 4l19 4h9v6H19L0 18z" fill="#284133" />
             <path d="M16 4h4v14h-4zm7 0h3v14h-3z" fill="#cd9555" />
           </g>
         ))}
@@ -74,7 +74,7 @@ export default function CrewCutaway({ roles, profiles, selectedRole }) {
         {/* Pressure bulkhead, command module and docking ring. */}
         <path fill="#e6e7cc" d="M299 49h22l42 22v17l-42 22h-22z" />
         <path fill="#7b9a90" d="M299 88h64l-42 22h-22z" />
-        <path fill="#344e4b" d="M302 49h5v61h-5zm10 10h12l19 10h-31zM313 96h22l-12 7h-10z" />
+        <path fill="#344c3e" d="M302 49h5v61h-5zm10 10h12l19 10h-31zM313 96h22l-12 7h-10z" />
         <path fill="#9debd4" d="M315 61h8l8 5h-16z" />
         <path fill="#bc6937" d="M346 62l5 2v31l-5 3z" />
         <path fill="#96aea5" d="M361 69h7v21h-7zm7 5h10v11h-10zm9-4h5v19h-5z" />

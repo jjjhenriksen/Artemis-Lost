@@ -7,13 +7,13 @@ const sea = 164;
 
 function coast(c, random) {
   const sky = c.createLinearGradient(0, 0, 0, HEIGHT);
-  sky.addColorStop(0, "#0a3849");
-  sky.addColorStop(.32, "#639893");
-  sky.addColorStop(.54, "#ffb36f");
-  sky.addColorStop(.6, "#ffe29b");
-  sky.addColorStop(.61, "#458e8a");
-  sky.addColorStop(.76, "#125564");
-  sky.addColorStop(1, "#052131");
+  sky.addColorStop(0, "#103f29");
+  sky.addColorStop(.32, "#68a579");
+  sky.addColorStop(.54, "#b6cd83");
+  sky.addColorStop(.6, "#ffe6a5");
+  sky.addColorStop(.61, "#408b60");
+  sky.addColorStop(.76, "#155336");
+  sky.addColorStop(1, "#062713");
   box(c, 0, 0, WIDTH, HEIGHT, sky);
   glow(c, sun, 104, 76, "#ffab68");
   for (let y = -18; y < 16; y++) {
@@ -24,40 +24,40 @@ function coast(c, random) {
     const x = random() * WIDTH, y = 18 + random() * 94;
     const width = 15 + random() * 66;
     for (let j = 0; j < 7; j++) {
-      box(c, x + random() * width, y + random() * 4, width * random(), 1 + random() * 3, "#2a58634d");
+      box(c, x + random() * width, y + random() * 4, width * random(), 1 + random() * 3, "#345e444d");
     }
     box(c, x + 8, y + 6, width, 1, "#ffdfaa77");
   }
   for (let x = 0; x < WIDTH; x++) {
     const hills = Math.max(0, Math.abs(x - 173) - 50) / 9;
     const h = hills * (.7 + .2 * Math.sin(x * .065) + .06 * Math.sin(x * .18)) + random() * 2;
-    box(c, x, waterline - h, 1, h + 1, "#375361");
-    box(c, x, waterline - h * .52, 1, h * .52 + 1, "#173b46");
+    box(c, x, waterline - h, 1, h + 1, "#375e4b");
+    box(c, x, waterline - h * .52, 1, h * .52 + 1, "#18432d");
   }
   for (let i = 0; i < 1300; i++) {
     const y = random() * 78;
     const x = random() * WIDTH;
     const gold = Math.abs(x - sun) < random() * (15 + .6 * y);
     box(c, x, y + waterline + 1, random() * (3 + y * .2), 1,
-      gold ? "#ffce83ac" : i%2 ? "#96e2d645" : "#051d3860");
+      gold ? "#ffce83ac" : i%2 ? "#93deb245" : "#07352060");
   }
   // Recovery ship: deck crane, mast, lit bridge and sloping bow.
-  box(c, 27, 120, 91, 5, "#0a2230");
-  box(c, 31, 125, 81, 4, "#162738");
+  box(c, 27, 120, 91, 5, "#0b2e1d");
+  box(c, 31, 125, 81, 4, "#173628");
   box(c, 34, 128, 77, 2, "#e46b41");
   box(c, 28, 119, 91, 1, "#fff6bf");
   box(c, 58, 106, 34, 13, "#d5c6a1");
-  box(c, 55, 104, 36, 2, "#122b31");
+  box(c, 55, 104, 36, 2, "#132f20");
   box(c, 60, 110, 31, 2, "#d2512e");
-  for (let i = 0; i < 6; i++) box(c, 60 + 5*i, 106, 3, 3, "#1c3745");
-  box(c, 68, 84, 2, 20, "#172936");
-  box(c, 61, 90, 16, 1, "#172936");
-  segment(c, 69, 85, -17, 32, "#152936");
-  segment(c, 69, 85, 17, 19, "#152936");
-  segment(c, 41, 118, -20, -18, "#152936");
-  segment(c, 41, 106, -20, -6, "#152936");
-  box(c, 40, 105, 2, 14, "#162738");
-  box(c, 21, 100, 1, 14, "#162738");
+  for (let i = 0; i < 6; i++) box(c, 60 + 5*i, 106, 3, 3, "#1d4230");
+  box(c, 68, 84, 2, 20, "#173427");
+  box(c, 61, 90, 16, 1, "#173427");
+  segment(c, 69, 85, -17, 32, "#163425");
+  segment(c, 69, 85, 17, 19, "#163425");
+  segment(c, 41, 118, -20, -18, "#163425");
+  segment(c, 41, 106, -20, -6, "#163425");
+  box(c, 40, 105, 2, 14, "#173628");
+  box(c, 21, 100, 1, 14, "#173628");
   glow(c, 69, 84, 4, "#ff693e");
 }
 
@@ -90,19 +90,19 @@ function helicopter(c, t) {
   c.lineTo(-91, 94);
   c.lineTo(-42, 94);
   c.fill();
-  box(c, -14, 9, 31, 1, "#112333");
-  box(c, -9, 5, 2, 5, "#112333");
-  box(c, 9, 5, 2, 5, "#112333");
+  box(c, -14, 9, 31, 1, "#123122");
+  box(c, -9, 5, 2, 5, "#123122");
+  box(c, 9, 5, 2, 5, "#123122");
   box(c, -15, -7, 31, 13, "#e75027");
   box(c, -20, -2, 11, 7, "#fff0cc");
-  box(c, -17, -5, 10, 5, "#102c39");
-  box(c, -4, -5, 7, 5, "#142b33");
-  box(c, -16, 4, 31, 3, "#212638");
+  box(c, -17, -5, 10, 5, "#113724");
+  box(c, -4, -5, 7, 5, "#153123");
+  box(c, -16, 4, 31, 3, "#21362e");
   box(c, 11, -4, 25, 3, "#ce4522");
-  box(c, 33, -11, 3, 10, "#17323a");
-  box(c, -2, -12, 3, 6, "#183435");
+  box(c, 33, -11, 3, 10, "#183827");
+  box(c, -2, -12, 3, 6, "#183324");
   const blade = 10 + 26 * Math.abs(Math.sin(18*t));
-  box(c, -blade, -12, blade*2, 1, "#15202d");
+  box(c, -blade, -12, blade*2, 1, "#152b21");
   glow(c, -14, 5, 6, "#fff5bd");
   c.restore();
 }
@@ -123,7 +123,7 @@ function splash(c, t) {
     if (u > 1) continue;
     const x = (i%2 ? 1 : -1) * (16 + u * (39 + 28 * Math.sin(i)));
     const y = 4 * u * (1-u) * arc * 54;
-    box(c, 240+x, sea-y, i%3+1, i%4+1, i%3 ? "#eeffe9" : "#7ececd");
+    box(c, 240+x, sea-y, i%3+1, i%4+1, i%3 ? "#eeffe9" : "#7cca9e");
   }
 }
 
@@ -159,9 +159,9 @@ export function recovery() {
     const boat = 83 + 110 * ease((t-1)/6);
     for (let i = 0; i < 38; i++)
       box(c, boat-i, 161 + i*.17*Math.sin(i+t*8), 3, 1, "#c5efdd");
-    box(c, boat-12, 157, 29, 4, "#0d2731");
+    box(c, boat-12, 157, 29, 4, "#0e2f1e");
     box(c, boat-11, 156, 30, 2, "#ff7432");
     box(c, boat-5, 151, 11, 5, "#f4e8ca");
-    box(c, boat-3, 152, 8, 2, "#194250");
+    box(c, boat-3, 152, 8, 2, "#1a4d33");
   };
 }

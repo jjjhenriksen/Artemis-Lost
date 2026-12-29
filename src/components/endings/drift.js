@@ -2,22 +2,22 @@ import { box, capsule, ease, glow, landscape, segment, WIDTH, HEIGHT } from "./a
 
 function nightSide(c, random) {
   const space = c.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  space.addColorStop(0, "#061725");
-  space.addColorStop(.6, "#100f23");
-  space.addColorStop(1, "#03080f");
+  space.addColorStop(0, "#06170d");
+  space.addColorStop(.6, "#09180f");
+  space.addColorStop(1, "#030904");
   box(c, 0, 0, WIDTH, HEIGHT, space);
   for (let i=0; i<6500; i++) {
     const x = random()*WIDTH;
     const y = 205 - x*.48 + (random()+random()-1)*64 + 11*Math.sin(x*.04);
-    box(c, x, y, 1, 1, i%5 ? "#d49ed02e" : "#84bbff54");
+    box(c, x, y, 1, 1, i%5 ? "#9bd0bc2e" : "#8cefc354");
   }
   for (let i=0; i<580; i++) {
     const x = random()*WIDTH, y = random()*HEIGHT;
-    box(c, x, y, 1, 1, i%3 ? "#97acccaa" : "#fff5db");
+    box(c, x, y, 1, 1, i%3 ? "#94c8b1aa" : "#fff5db");
     if (i%41===0) {
-      glow(c, x, y, 5, "#a8d2ff");
-      box(c, x-2, y, 5, 1, "#e0fffb");
-      box(c, x, y-2, 1, 5, "#e0fffb");
+      glow(c, x, y, 5, "#abf4d3");
+      box(c, x-2, y, 5, 1, "#dbfae8");
+      box(c, x, y-2, 1, 5, "#dbfae8");
     }
   }
   // Atmospheric scattering at the limb; lights trace a coastline below.
@@ -25,13 +25,13 @@ function nightSide(c, random) {
   for (let x=0; x<WIDTH; x++) {
     const y = Math.round(limb(x));
     const g = c.createLinearGradient(0, y-18, 0, y+125);
-    g.addColorStop(0, "#24d5fc00");
-    g.addColorStop(.1, "#398aa8");
-    g.addColorStop(.13, "#aaf9fa");
-    g.addColorStop(.15, "#4885a6");
-    g.addColorStop(.23, "#123453");
-    g.addColorStop(.47, "#0b1e39");
-    g.addColorStop(1, "#040b19");
+    g.addColorStop(0, "#37e48a00");
+    g.addColorStop(.1, "#3ba16e");
+    g.addColorStop(.13, "#c8ffdb");
+    g.addColorStop(.15, "#468e67");
+    g.addColorStop(.23, "#164d34");
+    g.addColorStop(.47, "#0d2e1f");
+    g.addColorStop(1, "#04140b");
     box(c, x, y-18, 1, HEIGHT, g);
     for (let i=0; i<28; i++) {
       const h = 7 + random()*123;
@@ -39,7 +39,7 @@ function nightSide(c, random) {
       if (Math.abs(h-coast)<random()*12) {
         box(c, x, y+h, 1, 1, random()>.68 ? "#ffe5a0" : "#d98343");
       } else if (Math.cos(h*.19+Math.sin(x*.07)+x*.025) > .63) {
-        box(c, x, y+h, 2+random()*7, 1, "#96cbeb2b");
+        box(c, x, y+h, 2+random()*7, 1, "#92e7be2b");
       }
     }
   }
@@ -63,7 +63,7 @@ export function drift() {
     for (let i=0; i<11; i++) {
       const x = 106 + (i*73)%307 + t*(i%3-1)*4;
       const y = 16 + i*29%161 + t*(i%2 ? 1 : -1);
-      segment(c, x, y, 4*Math.sin(i+t), 3*Math.cos(i+t), "#8fa9ba90");
+      segment(c, x, y, 4*Math.sin(i+t), 3*Math.cos(i+t), "#8cb6a290");
     }
     capsule(c, 250+99*u, 137-43*u, 1.78-.63*u, -.35+1.29*u, true, pulse);
   };

@@ -45,10 +45,10 @@ function light(c, x, y, radius, color) {
 
 function paintSky(c, random) {
   const sky = c.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, "#020c12");
-  sky.addColorStop(.46, "#0a3438");
-  sky.addColorStop(.74, "#439380");
-  sky.addColorStop(.81, "#ffd6a2");
+  sky.addColorStop(0, "#020b06");
+  sky.addColorStop(.46, "#0b3421");
+  sky.addColorStop(.74, "#409064");
+  sky.addColorStop(.81, "#c1e8a7");
   sky.addColorStop(1, "#174135");
   rect(c, 0, 0, W, H, sky);
   for (let i = 0; i < 670; i++) {
@@ -62,12 +62,12 @@ function paintSky(c, random) {
     const r = Math.sqrt(289 - y*y);
     for (let x = -Math.floor(r); x <= r; x++) {
       const lit = x > .45*r + .38*y;
-      rect(c, 306+x, 83+y, 1, 1, lit ? random() > .2 ? "#fffce2" : "#ccdfc5" : "#244e4e");
+      rect(c, 306+x, 83+y, 1, 1, lit ? random() > .2 ? "#fffce2" : "#ccdfc5" : "#254b36");
     }
   }
   for (let i = 0; i < 90; i++) {
     const y = 170 + random()*150;
-    rect(c, random()*W, y, 8 + random()*68, 1 + random()*3, "#0c424450");
+    rect(c, random()*W, y, 8 + random()*68, 1 + random()*3, "#0d412550");
   }
 }
 
@@ -85,33 +85,33 @@ function lattice(c, x, y, width, height, color) {
 
 function paintPad(c, random) {
   // Distant tank farm, reflecting lagoon and the launch mount.
-  rect(c, 0, 316, W, 84, "#0e3433");
+  rect(c, 0, 316, W, 84, "#0f321e");
   for (let i = 0; i < 125; i++) {
     const x = random()*W;
     const h = 2 + Math.floor(random()*10);
-    rect(c, x, 317-h, 8, h, "#1b3d3b");
+    rect(c, x, 317-h, 8, h, "#1b3b29");
     rect(c, x, 318+random()*14, 15, 1, "#72c8a66b");
     if (i%3) rect(c, x, 315, 2, 1, "#ffe6a0");
   }
   for (const [x, y] of [[130,222], [316,198], [361,236]]) {
-    lattice(c, x, y, 5, 320-y, "#133638");
+    lattice(c, x, y, 5, 320-y, "#143623");
     rect(c, x+2, y-24, 1, 24, "#93b7a6");
     light(c, x+2, y-24, 5, "#ff7050");
-    line(c, x+2, y, x-31, 319, "#143e3e91");
-    line(c, x+2, y, x+34, 319, "#143e3e91");
+    line(c, x+2, y, x-31, 319, "#153c2691");
+    line(c, x+2, y, x+34, 319, "#153c2691");
   }
   for (const x of [155, 302]) {
-    line(c, x, 278, x, 337, "#0b2329", 3);
+    line(c, x, 278, x, 337, "#0c2719", 3);
     line(c, x, 278, x < cx ? 219 : 261, 335, "#ddfff136", 18);
     rect(c, x-6, 276, 13, 4, "#ffffe4");
     light(c, x, 278, 30, "#ceffda");
   }
   // Elevator shaft, truss, ladder, galleries and lightning rod.
-  rect(c, 180, 110, 17, 230, "#092025");
-  rect(c, 182, 110, 3, 229, "#305856");
-  lattice(c, 191, 110, 16, 230, "#12262c");
+  rect(c, 180, 110, 17, 230, "#0a2316");
+  rect(c, 182, 110, 3, 229, "#305540");
+  lattice(c, 191, 110, 16, 230, "#122a1e");
   for (let y = 110; y < 338; y += 16) {
-    rect(c, 176, y, 37, 4, "#0b1c20");
+    rect(c, 176, y, 37, 4, "#0b1f15");
     rect(c, 176, y, 37, 1, "#799886");
     rect(c, 186, y+6, 3, 4, "#ffca75");
     rect(c, 183, y+6, 2, 4, "#73968b");
@@ -121,35 +121,35 @@ function paintPad(c, random) {
   rect(c, 184, 88, 3, 23, "#a3b4a1");
   rect(c, 185, 67, 1, 22, "#c4d2bc");
   line(c, 185, 87, 200, 110, "#bfd6b8");
-  rect(c, 0, 333, W, 70, "#0c2626");
+  rect(c, 0, 333, W, 70, "#0d2417");
   for (let i = 0; i < 48; i++) {
     const x = Math.floor(random()*W);
-    rect(c, x, 329+random()*13, 18, 17, "#071a1c");
+    rect(c, x, 329+random()*13, 18, 17, "#071b10");
     rect(c, x, 339, 1, 1, "#f8d393");
   }
-  rect(c, 164, 339, 145, 13, "#071516");
+  rect(c, 164, 339, 145, 13, "#07150e");
   rect(c, 164, 339, 145, 2, "#9eb29a");
   for (const x of [172,196,217,261,282,300]) {
     rect(c, x, 345, 4, 2, "#ffc77d");
     light(c, x, 345, 10, "#ffad51");
   }
   for (let y = 356; y < H; y+=8) {
-    rect(c, 0, y, W, 4, "#071618");
-    line(c, 115, y, 365, y, "#39625a");
+    rect(c, 0, y, W, 4, "#07170f");
+    line(c, 115, y, 365, y, "#395f48");
   }
 }
 
 function paintOrbit(c, random) {
-  rect(c, 0, 0, W, H, "#030e17");
-  for (let i=0; i<500; i++) rect(c, random()*W, random()*H, 1, 1, "#c5f6ff96");
+  rect(c, 0, 0, W, H, "#04160d");
+  for (let i=0; i<500; i++) rect(c, random()*W, random()*H, 1, 1, "#c4f7dc96");
   for (let x=0; x<W; x++) {
     const y = Math.round(242 + (x-110)**2/1100 - x*.19);
     const air = c.createLinearGradient(0,y-40,0,y+140);
-    air.addColorStop(0,"#12273700");
-    air.addColorStop(.2,"#32898e");
+    air.addColorStop(0,"#13352500");
+    air.addColorStop(.2,"#34885a");
     air.addColorStop(.23,"#defbe8");
-    air.addColorStop(.31,"#429aa8");
-    air.addColorStop(1,"#092434");
+    air.addColorStop(.31,"#44a270");
+    air.addColorStop(1,"#0a321f");
     rect(c,x,y-40,1,240,air);
     for (let i=0; i<12; i++) {
       const h = random()*148;
@@ -159,7 +159,7 @@ function paintOrbit(c, random) {
   }
 }
 
-const ceramic = ["#9eafa2","#dfe3ca","#ffffe8","#e8ebd9","#bfd4c8","#81a29c","#416567"];
+const ceramic = ["#9eafa2","#dfe3ca","#ffffe8","#e8ebd9","#bfd4c8","#7f9f8c","#416451"];
 const copper = ["#8c4629","#da7339","#ffb15e","#ed8d42","#ce622e","#98482d","#662e22"];
 function cylinder(c, x, y, radius, height, colors) {
   for (let i = -radius; i < radius; i++) {
@@ -179,14 +179,14 @@ function paintVehicle(c, separation) {
   rect(c,5,-126,2,106,"#6b3c2c");
   for (let i=0; i<17; i++) cylinder(c,0,-159+i,6+Math.floor(i/3),1,ceramic);
   cylinder(c,0,-178,6,20,ceramic);
-  rect(c,-6,-175,12,4,"#143136");
-  rect(c,-6,-160,12,2,"#375150");
+  rect(c,-6,-175,12,4,"#153423");
+  rect(c,-6,-160,12,2,"#374f41");
   for (let i=0; i<16; i++) cylinder(c,0,-194+i,1+Math.floor(i/3),1,ceramic);
   cylinder(c,0,-209,2,17,ceramic);
   rect(c,-1,-217,2,10,"#e9f6da");
-  rect(c,-3,-195,6,3,"#495856");
+  rect(c,-3,-195,6,3,"#48564e");
   for (const side of [-1,1]) {
-    rect(c,side*5-4,-7,8,6,"#263739");
+    rect(c,side*5-4,-7,8,6,"#26372e");
     if (separation >= 1) continue;
     c.save();
     c.translate(side*65*separation, 330*separation*separation);
@@ -195,16 +195,16 @@ function paintVehicle(c, separation) {
     for (let i=0; i<21; i++) cylinder(c,x,-133+i,1+Math.floor(i/5),1,ceramic);
     cylinder(c,x,-112,5,102,ceramic);
     for (const y of [-108,-91,-74,-55,-36,-19]) {
-      rect(c,x-5,y,10,2,"#1c3437");
+      rect(c,x-5,y,10,2,"#1c3528");
       rect(c,x-5,y+2,10,1,"#6b8c81");
     }
     rect(c,x-4,-87,6,3,"#b45739");
     cylinder(c,x,-11,6,6,ceramic);
-    for (let k=0;k<6;k++) rect(c,x-4-k/2,-5+k,8+k,1,"#303e42");
+    for (let k=0;k<6;k++) rect(c,x-4-k/2,-5+k,8+k,1,"#304038");
     c.restore();
   }
   cylinder(c,0,-15,11,7,ceramic);
-  for (let x=-10;x<10;x+=4) rect(c,x,-14,2,6,"#466464");
+  for (let x=-10;x<10;x+=4) rect(c,x,-14,2,6,"#456152");
 }
 
 function vapor(c, t, amount, source, y, size) {
@@ -260,7 +260,7 @@ function makeCamera(c) {
       light(c,185,67,5+3*Math.sin(t*4),"#ff5136");
       for (const y of [162,204,292]) {
         const length = Math.round((y===292 ? 8 : 22)*(1-release));
-        rect(c,207,y,length,6,"#1b3532");
+        rect(c,207,y,length,6,"#1b3325");
         rect(c,207,y,length,1,"#e7b876");
       }
       if (!fire) vapor(c,t+10,.48,247,196,36);

@@ -106,7 +106,7 @@ export default function Traverse({state, sites}) {
               <g transform={`translate(0 ${i%2 ? -53 : 54})`}>
                 <rect x="-60" y="-19" width="120" height="38" rx="3" fill="#061109e6" />
                 <text textAnchor="middle" y="9" fill={i===state.loc ? "#ffcd85" : "#e6ffe9"}
-                  fontFamily="monospace" fontSize="27" fontWeight="bold">{sites[i].toUpperCase()}</text>
+                  fontFamily="var(--font-ui)" fontSize="27" fontWeight="bold">{sites[i].toUpperCase()}</text>
               </g>
             </g>
           ))}

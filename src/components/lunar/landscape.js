@@ -28,8 +28,8 @@ export function glow(c, x, y, r, color) {
 export function sky(c, random, tint) {
   const { width, height } = c.canvas;
   const gradient = c.createLinearGradient(0, 0, 0, height*.76);
-  gradient.addColorStop(0, "#010a0b");
-  gradient.addColorStop(.65, "#0a2628");
+  gradient.addColorStop(0, "#020b06");
+  gradient.addColorStop(.65, "#082817");
   gradient.addColorStop(1, tint);
   pixel(c, 0, 0, width, height, gradient);
   for (let i = 0; i < width; i++) {
@@ -53,9 +53,9 @@ export function earth(c, x0, y0, radius) {
       const band = Math.sin(33*y + x*9 + 2*Math.cos(x*4 + y*3)) +
         Math.sin(17*x - 8*y + 1.6*Math.sin(y*11)) + random()*.95;
       const land = Math.sin(7*x + y*4) + Math.cos(10*y + x*3) + random()*.78;
-      const color = sun < -.12 ? "#041614" : sun < random()*.12 ? "#104433"
+      const color = sun < -.12 ? "#04150b" : sun < random()*.12 ? "#104433"
         : z < .28 ? "#ddfff7" : band > 1.48 ? "#f6ffec" : band > 1.04 ? "#9fe2ce"
-        : land > .91 ? "#6ba979" : sun > .35 ? "#308b81" : "#195553";
+        : land > .91 ? "#6ba979" : sun > .35 ? "#328655" : "#1a5232";
       pixel(c, x0+i, y0+j, 1, 1, color);
     }
   }
@@ -72,7 +72,7 @@ export function ridge(c, random, y, relief, shade, face, phase) {
     pixel(c,x,edge,1,Math.max(0,edge-last)*5+random(),face);
     last = edge;
     for (let k=0;k<4;k++) {
-      pixel(c,x,edge+1+random()*29,1+k,1,k%2 ? "#08131842" : "#efffdb21");
+      pixel(c,x,edge+1+random()*29,1+k,1,k%2 ? "#08171042" : "#efffdb21");
     }
   }
 }
@@ -81,10 +81,10 @@ export function rocks(c, random, y, amount) {
   for (let i=0;i<amount;i++) {
     const x=random()*c.canvas.width, v=y+random()*(c.canvas.height-y);
     const r=Math.ceil((v-y)*random()*.12);
-    pixel(c,x-r*2,v,r*3,1,"#02100f");
+    pixel(c,x-r*2,v,r*3,1,"#020f08");
     pixel(c,x,v-r,r+2,r,"#142924");
     pixel(c,x+1,v-r,r,1,"#99ad91");
-    pixel(c,x+r,v-r+1,2,r-1,"#506964");
+    pixel(c,x+r,v-r+1,2,r-1,"#4f6658");
   }
 }
 
@@ -95,8 +95,8 @@ export function antenna(c,x,y,angle,scale=1) {
   c.scale(scale,scale);
   for(let i=-16;i<=16;i++) {
     const v = Math.round(-i*i/33);
-    pixel(c,i,v,1,3,i%5 ? "#cde0cc" : "#6c8283");
-    pixel(c,i,v+3,1,2,"#273c3b");
+    pixel(c,i,v,1,3,i%5 ? "#cde0cc" : "#6b8074");
+    pixel(c,i,v+3,1,2,"#273a2f");
   }
   for(const n of [-15,0,15]) line(c,n,-Math.round(n*n/33),0,-15,"#d1ebd2");
   pixel(c,-2,-17,4,3,"#ef9055");
@@ -108,7 +108,7 @@ export function lander(c,x,y,scale,lit=true,damaged=false) {
   c.save();
   c.translate(x,y);
   c.scale(scale,scale);
-  pixel(c,-102,0,148,2,"#031212");
+  pixel(c,-102,0,148,2,"#03110a");
   for (const side of [-1,1]) {
     const foot = side*43;
     line(c,foot,0,side*16,-39,"#e4dec2",3);
@@ -127,17 +127,17 @@ export function lander(c,x,y,scale,lit=true,damaged=false) {
   pixel(c,-25,-38,51,3,"#c6cdbc");
   pixel(c,-16,-58,32,20,"#91a79f");
   pixel(c,-11,-65,22,27,"#eef1d8");
-  pixel(c,-16,-56,8,18,"#4f6763");
+  pixel(c,-16,-56,8,18,"#4e6457");
   pixel(c,-9,-60,20,4,"#9ea997");
-  pixel(c,-12,-55,9,8,"#0a201d");
-  pixel(c,4,-55,9,8,"#0a201d");
+  pixel(c,-12,-55,9,8,"#0a1f13");
+  pixel(c,4,-55,9,8,"#0a1f13");
   if(lit) {
     for(const dx of [-11,5]) {
       pixel(c,dx,-54,7,4,"#95f7de");
       glow(c,dx+3,-52,6,"#96e7c1");
     }
   }
-  pixel(c,-6,-44,12,29,"#283436");
+  pixel(c,-6,-44,12,29,"#28352e");
   for (let i=0;i<10;i++) pixel(c,-4,-39+i*4,8,1,"#e8ceb0");
   for (const dx of [-5,4]) pixel(c,dx,-38,1,36,"#cec7ad");
   pixel(c,8,-83,1,19,"#eeddbb");

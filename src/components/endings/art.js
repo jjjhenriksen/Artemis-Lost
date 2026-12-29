@@ -45,13 +45,13 @@ export function capsule(c, x, y, size, roll, night, pulse) {
   c.rotate(roll);
   c.scale(size, size);
   const tiles = night
-    ? ["#d4ffff", "#83cad8", "#446780", "#263857", "#151e37", "#0f1629", "#563744"]
-    : ["#fff6c1", "#fff8da", "#d4e2ce", "#98b2ab", "#617d80", "#3f5662", "#223440"];
-  const hull = "#0e1c2b";
+    ? ["#d1f9e3", "#80d4a8", "#447c62", "#275440", "#163528", "#0f271e", "#563744"]
+    : ["#fff6c1", "#fff8da", "#d4e2ce", "#98b2ab", "#607d6d", "#3f5f4f", "#223e31"];
+  const hull = "#0f291d";
   const stripe = night ? "#a74c38" : "#ea6431";
   // Docking collar, aerial and hatch.
-  segment(c, -5, -39, -10, -15, "#c3dad6");
-  segment(c, -5, -39, -17, -6, "#96a6b1");
+  segment(c, -5, -39, -10, -15, "#bfd6c8");
+  segment(c, -5, -39, -17, -6, "#93ada1");
   box(c, -8, -45, 16, 8, hull);
   box(c, -10, -43, 20, 2, tiles[1]);
   box(c, -6, -44, 2, 5, tiles[3]);
@@ -60,14 +60,14 @@ export function capsule(c, x, y, size, roll, night, pulse) {
     for (let i = -r; i < r; i++) {
       const index = Math.floor((i / r + 1) * 3.5);
       const ink = i === -r ? tiles[0] : tiles[index];
-      box(c, i, j - 39, 1, 1, j === 12 || j === 30 ? "#394c56" : ink);
+      box(c, i, j - 39, 1, 1, j === 12 || j === 30 ? "#395346" : ink);
     }
   }
   for (const side of [-1, 1]) {
     const edge = side * 11;
     box(c, edge - 4, -26, 9, 8, tiles[1]);
     box(c, edge - 3, -25, 7, 6, hull);
-    box(c, edge - 3, -25, 5, 2, "#70d6d3");
+    box(c, edge - 3, -25, 5, 2, "#6ed19a");
     box(c, edge - 3, -20, 2, 1, "#d1ffef");
     segment(c, side * 16, -27, side * 11, 20, tiles[4]);
     box(c, side * 22 - 2, -12, 5, 4, hull);
@@ -79,7 +79,7 @@ export function capsule(c, x, y, size, roll, night, pulse) {
   box(c, -10, -35, 20, 3, stripe);
   box(c, -32, -7, 64, 5, hull);
   box(c, -33, -6, 66, 2, stripe);
-  box(c, -29, -2, 58, 3, "#091524");
+  box(c, -29, -2, 58, 3, "#0a2217");
   for (let i = -27; i <= 27; i += 6) box(c, i, -3, 1, 1, tiles[1]);
   box(c, 7, -46, 2, 3, "#ff7146");
   if (pulse > 0) {
