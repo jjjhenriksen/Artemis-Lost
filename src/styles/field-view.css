@@ -1,0 +1,36 @@
+.field-view {
+  min-width: 0;
+  background: var(--bg-root);
+  border: 1px solid var(--border-main);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0 0 14px;
+}
+.field-view summary {
+  cursor: pointer;
+  font: 13px/1.5 var(--font-ui);
+  min-height: 44px;
+  padding: 12px;
+  color: var(--text-info);
+  overflow-wrap: anywhere;
+}
+.field-view summary strong {
+  display: inline-block;
+  color: var(--text-primary);
+  margin-left: 1em;
+  font-weight: normal;
+}
+.field-view summary:hover { background: var(--bg-card-active); }
+.field-view summary:focus-visible { outline-offset: -3px; }
+.field-view canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel .mission-art .lunar-vista { animation: lunar-arrival 4s ease-out both; }
+  @keyframes lunar-arrival {
+    from { transform: scale(1.07) translateY(1%); filter: brightness(.65); }
+    to { transform: none; filter: brightness(1); }
+  }
+}
+@media (max-width: 600px) {
+  .field-view summary strong { display: block; margin-left: 1.3em; }
+  .menu-panel .mission-art .lunar-vista { object-position: 68% center; }
+}

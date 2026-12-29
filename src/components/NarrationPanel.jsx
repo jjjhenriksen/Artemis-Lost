@@ -2,7 +2,7 @@ import { memo, useEffect, useRef } from "react";
 import EventLog from "./EventLog.jsx";
 import { useTypewriter } from "../hooks/useTypewriter.js";
 
-function NarrationPanel({ text, eventLog, uiState, onTypewriterDone, listening = false }) {
+function NarrationPanel({ fieldView, text, eventLog, uiState, onTypewriterDone, listening = false }) {
   const { displayed, done } = useTypewriter(text);
   const logRef = useRef(null);
 
@@ -32,6 +32,7 @@ function NarrationPanel({ text, eventLog, uiState, onTypewriterDone, listening =
         <span />
         <span />
       </div>
+      {fieldView}
       {uiState?.latestAlert ? (
         <div className={`mission-alert mission-alert--${uiState.latestAlert.type}`}>
           <span className="mission-alert__label">

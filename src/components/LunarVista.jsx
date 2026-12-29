@@ -1,97 +1,37 @@
 import { memo, useEffect, useRef } from "react";
+import { antenna, dice, earth, glow, lander, line, pixel, ridge, rocks, sky } from "./lunar/landscape.js";
 
-// Fixed logical pixels keep the ridgeline, terrain noise and Earth stable across turns.
-function paint(ctx) {
-  let seed = 7129;
-  const roll = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const block = (x, y, w, h, color) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(Math.floor(x), Math.floor(y), w, h);
-  };
-  const sky = ctx.createLinearGradient(0, 0, 0, 126);
-  sky.addColorStop(0, "#020905");
-  sky.addColorStop(.72, "#0b2a1d");
-  sky.addColorStop(1, "#74b594");
-  block(0, 0, 600, 200, sky);
-  for (let n = 0; n < 480; n++) {
-    const x = roll() * 600, y = roll() * 120;
-    block(x, y, 1, 1, n % 6 ? "#789eb180" : "#fff1d9");
-    if (!(n % 67)) {
-      block(x - 2, y, 5, 1, "#97deff66");
-      block(x, y - 2, 1, 5, "#97deff66");
+function paint(c) {
+  const random = dice(7129);
+  sky(c, random, "#93cb99");
+  earth(c, 454, 61, 43);
+  ridge(c,random,119,26,"#354f45","#b4c7ab",1);
+  ridge(c,random,136,17,"#20372c","#677f67",5);
+  ridge(c,random,152,4,"#516957","#cedcc0",2);
+  // Small tracking array, wheel tracks and long, low-angle shadows.
+  for(const x of [519,540]) {
+    line(c,x,153,x,131,"#12251c",2);
+    line(c,x,137,x-8,153,"#a6bba2");
+    antenna(c,x,133,-.8,.65);
+  }
+  for(const offset of [0,13]) {
+    for(let j=0;j<26;j++) {
+      pixel(c,402+offset+Math.floor(j*j*.12),153+j,6,1,"#162924");
     }
   }
-  const glow = ctx.createRadialGradient(449, 65, 41, 449, 65, 87);
-  glow.addColorStop(0, "#74ddb098");
-  glow.addColorStop(.2, "#28986436");
-  glow.addColorStop(1, "#28aa7500");
-  block(355, 0, 190, 160, glow);
-  for (let y = -43; y <= 43; y++) {
-    for (let x = -43; x <= 43; x++) {
-      const z = Math.sqrt(43 ** 2 - x*x - y*y);
-      if (!Number.isFinite(z)) continue;
-      const sun = (x - y * .67 - z * .43) / 43;
-      const cloud = Math.sin(y*.74 + Math.sin(x*.16) + x*.18) +
-        Math.cos(x*.21 + y*.3) + roll()*.9;
-      const sea = cloud > 1.32 ? "#e3f7fa" : cloud > .86 ? "#95ecbc" :
-        Math.sin(x*.19 + y*.05) + Math.cos(y*.25) > .9 ? "#449998" : "#2d6a4f";
-      block(449+x, 65+y, 1, 1, sun < -.09 ? "#05160f" :
-        sun < roll()*.13 ? "#125338" : z < 12 ? "#defbe8" : sea);
-    }
-  }
-  // Sun-facing scree, deep shadow and progressively coarser foreground strata.
-  const layers = [
-    [124, 20, "#30483f", "#92ac99"], [139, 17, "#152e24", "#547563"],
-    [155, 5, "#516957", "#c6d5bc"], [181, 10, "#0b1b12", "#314e3b"],
-  ];
-  layers.forEach(([height, relief, shade, light], i) => {
-    let jitter = 0, last = height;
-    for (let x = 0; x < 600; x++) {
-      jitter = jitter*.94 + (roll()-.5)*2;
-      const edge = height + jitter + relief * (.64*Math.sin(x*.035+i*4) +
-        .3*Math.sin(x*.091+i) + .12*Math.sin(x*.24));
-      block(x, edge, 1, 200, shade);
-      const face = Math.max(0, edge-last);
-      block(x, edge, 1, Math.floor(face*5+roll()*2), light);
-      last = edge;
-      for (let n = 0; n < 4; n++) {
-        block(x, edge+roll()*38, n+1, 1, roll()>.5 ? "#00051444" : "#d9eff521");
-      }
-    }
-  });
-  // Long cast shadow, foil descent stage, struts, hatch and antenna.
-  block(248, 166, 112, 2, "#101927");
-  block(290, 164, 58, 2, "#111b29");
-  for (const side of [-1, 1]) {
-    for (let n = 0; n < 21; n++) {
-      block(331+side*(10+n*.82), 145+n, 2, 1, "#e5dcca");
-      block(331+side*(7+n*.8), 157+n*.36, 1, 1, "#897b6c");
-    }
-    block(327+side*27, 165, 10, 2, "#152134");
-  }
-  block(315, 142, 34, 15, "#1a1d26");
-  for (let i = 0; i < 185; i++) {
-    block(316+roll()*30, 143+roll()*11, 2, 2, ["#90502b","#ffb548","#ffe5a2","#502f25"][i%4]);
-  }
-  block(315, 141, 35, 2, "#d7dee0");
-  block(320, 127, 24, 14, "#97a9b6");
-  block(324, 122, 16, 19, "#e2e1d6");
-  block(320, 128, 9, 13, "#465063");
-  block(322, 130, 7, 5, "#0a1726");
-  block(335, 130, 7, 5, "#142433");
-  block(330, 137, 5, 20, "#323846");
-  for (let j = 0; j < 7; j++) block(330, 140+j*3, 5, 1, "#cbc6a9");
-  block(326, 106, 1, 17, "#d4e4ec");
-  block(325, 105, 3, 2, "#ff7340");
-  for (let n = 0; n < 10; n++) block(336+n, 122-n, 2, 1, "#fff6d9");
+  rocks(c,random,150,112);
+  lander(c,337,165,1.13);
+  ridge(c,random,187,10,"#081b15","#354f42",2);
+  rocks(c,random,187,58);
+  glow(c,325,73,4,"#ff9a48");
 }
 
 export default memo(function LunarVista() {
   const ref = useRef(null);
   useEffect(() => {
     if (!window.CanvasRenderingContext2D) return;
-    const context = ref.current.getContext("2d");
-    if (context) paint(context);
+    const c = ref.current.getContext("2d");
+    if (c) paint(c);
   }, []);
   return <canvas aria-hidden="true" ref={ref} width="600" height="200" className="lunar-vista" />;
 });

@@ -1,0 +1,58 @@
+.coop-shell .coop-entry {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+  gap: clamp(1rem,3vw,2.25rem);
+  border-top: 2px solid var(--text-info);
+  padding: clamp(.875rem,2.2vw,1.75rem);
+}
+.coop-entry > div { min-width: 0; }
+.coop-entry form label { margin: 0; }
+.coop-entry .coop-actions { margin-bottom: 1rem; }
+.coop-entry .coop-actions button { flex: 1 1 auto; }
+.coop-entry .coop-actions button[aria-pressed="true"] { border-color: var(--text-info); }
+.station-link { border: 1px solid var(--border-main); background: var(--bg-root); border-radius: 5px; overflow: hidden; }
+.station-scene { width: 100%; display: block; image-rendering: pixelated; }
+.station-label {
+  padding: .7rem .8rem;
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: .8rem;
+  letter-spacing: .09em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.station-label strong { color: var(--text-info); }
+.station-bank {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--border-soft);
+  border-top: 1px solid var(--border-soft);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.station-bank li { display: grid; gap: .25rem; padding: .6rem .8rem; background: var(--bg-panel-alt); font-size: .875rem; }
+.station-bank b { color: var(--text-muted); font-weight: normal; align-self: end; }
+.station-bank b::before { content: ""; display:inline-block; vertical-align: middle; margin-right: .5rem; width: .5rem; height: .5rem; border: 1px solid currentColor; }
+.station-bank li[data-occupied="true"] { background: var(--bg-card-active); }
+.station-bank li[data-occupied="true"] b { color: var(--text-good); }
+.station-bank li[data-occupied="true"] b::before { background: currentColor; box-shadow: 0 0 7px var(--text-info); }
+.station-wave { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .station-link[data-linked="true"] .station-wave { animation: station-wave 3s ease-out infinite; }
+  @keyframes station-wave {
+    from { opacity: 0; }
+    30% { opacity: .9; }
+    to { opacity: 0; transform: translateY(-9px); }
+  }
+}
+.station-link[data-linked="true"] .station-wave { opacity: .8; }
+@media (max-width: 52rem) {
+  .coop-shell .coop-entry { grid-template-columns: minmax(0,1fr); }
+  .station-bank li { font-size: .8rem; padding: .5rem; }
+  .station-label { font-size: .75rem; }
+}

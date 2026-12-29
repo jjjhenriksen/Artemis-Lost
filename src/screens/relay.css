@@ -1,28 +1,38 @@
-.relay{height:100dvh;overflow:auto;background:radial-gradient(ellipse at 30% 0,#122c3b,transparent 65%),#050d13;color:#dbeaf1;font:15px/1.55 var(--font-ui,ui-monospace,monospace)}
+.relay{height:100dvh;overflow:auto;background:radial-gradient(ellipse at 30% 0,#173726,transparent 65%),#061009;color:#e1f1e5;font:15px/1.55 var(--font-ui,ui-monospace,monospace)}
 .relay *{box-sizing:border-box}
 .relay article{max-width:1190px;margin:auto;padding:clamp(14px,3vw,42px)}
-.relay header,.relay-entry{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #324957;padding:8px 0}
-.relay header span,.relay-entry span{margin-right:auto;color:#8fc3d7;font-size:12px;letter-spacing:.14em}
+.relay header,.relay-entry{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #345a44;padding:8px 0}
+.relay header span,.relay-entry span{margin-right:auto;color:#74ddb0;font-size:12px;letter-spacing:.14em}
 .relay-entry span{margin:0 0 0 auto}
 .relay h1{line-height:1.1;letter-spacing:.06em;text-transform:uppercase;margin:18px 0;font-size:clamp(28px,4vw,52px)}
-.relay h2{font:bold 13px monospace;letter-spacing:.14em;color:#97c8dc;text-transform:uppercase;margin:0 0 12px}
+.relay h2{font:bold 13px monospace;letter-spacing:.14em;color:#95ecbc;text-transform:uppercase;margin:0 0 12px}
 .relay strong,.relay .low{color:#ffbd74}
-.relay .station{display:grid;grid-template-columns:1.45fr 1fr;gap:26px;margin:22px 0;border-bottom:1px solid #324957;padding-bottom:18px}
-.relay .traverse{width:100%;background:#081720;border:1px solid #37586b;margin-bottom:15px}
-.ping{color:#ffbf79}
-@media(prefers-reduced-motion:no-preference){.ping{animation:echo 2s infinite}}
-@keyframes echo{from{r:10px}to{r:27px;opacity:0}}
-.relay button{background:#122735;border:1px solid #42647a;color:#deeff6;min-height:44px;font:600 14px monospace;padding:10px 14px;cursor:pointer;border-radius:2px}
-.relay button:is(:hover,:focus-visible,[aria-pressed=true]){background:#214756;border-color:#83f4d6;color:white}
-.relay small{display:block;margin-top:6px;color:#abc9da}
+.relay .station{display:grid;grid-template-columns:1.45fr 1fr;gap:26px;margin:22px 0;border-bottom:1px solid #345a44;padding-bottom:18px}
+.relay .traverse { margin: 0 0 15px; border: 1px solid #49765a; background: #08140d; }
+.relay .traverse-chart { position: relative; }
+.relay .traverse-chart canvas { display: block; width: 100%; image-rendering: pixelated; }
+.relay .traverse-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.relay .traverse figcaption {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between;
+  padding: 7px 10px; font-size: clamp(11px, 2.5vw, 13px);
+  color: #95ecbc; text-transform: uppercase; letter-spacing: .08em;
+}
+.relay .traverse figcaption span:last-child { color: #ffcd85; }
+@media (prefers-reduced-motion: no-preference) {
+  .relay .traverse-rover { transition: transform .8s ease-in-out; }
+}
+.relay button{background:#132e20;border:1px solid #477459;color:#f4fff6;min-height:44px;font:600 14px monospace;padding:10px 14px;cursor:pointer;border-radius:2px}
+.relay button:is(:hover,:focus-visible,[aria-pressed=true]){background:#204330;border-color:#95ecbc;color:white}
+.relay small{display:block;margin-top:6px;color:#afc9b8}
 .relay-choices,.relay-gauges{display:grid;gap:9px;grid-template-columns:repeat(2,1fr);margin-bottom:20px}
-.relay-choices button{text-align:left;border-left:3px solid #74daca}
+.relay-choices button{text-align:left;border-left:3px solid #74ddb0}
 .relay-choices button:nth-child(n+4){border-left-color:#ffb563}
-.relay-crew p{border-top:1px solid #304754;padding:7px 0;margin:0;color:#c2d6df;font-size:14px}
-.relay-gauges{grid-template-columns:repeat(3,1fr);color:#8aebd1;font-size:clamp(12px,2vw,16px)}
+.relay-crew p{border-top:1px solid #324e3b;padding:7px 0;margin:0;color:#c4dacf;font-size:14px}
+.relay-gauges{grid-template-columns:repeat(3,1fr);color:#95ecbc;font-size:clamp(12px,2vw,16px)}
 .relay-gauges b{float:right}
-.relay-gauges span,.relay-gauges i{display:block;height:6px;background:#294152;margin-top:6px}
+.relay-gauges span,.relay-gauges i{display:block;height:6px;background:#294336;margin-top:6px}
 .relay-gauges i{background:currentColor;transition:width .25s}
 .relay article>button{margin-top:16px}
 @media(max-width:800px){.relay .station{grid-template-columns:1fr;gap:15px}.relay header span{width:100%}.relay p{margin:5px 0}.relay button{padding:9px}}
 .relay-gauges{column-gap:clamp(16px,4vw,48px)}
+@media (prefers-reduced-motion: reduce) { .relay-gauges i { transition: none; } }

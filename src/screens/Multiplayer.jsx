@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import StationLink from "../components/StationLink.jsx";
 import RoleView from "../components/RoleView.jsx";
 import { getViewForRole } from "../game/roleFilters.js";
 import { createCommandId, loadRoomCredentials, multiplayerRequest, saveRoomCredentials, subscribeToRoom } from "../services/multiplayerApi.js";
@@ -27,7 +28,9 @@ function EntryForm({ busy, onEnter }) {
   const [seatId, setSeatId] = useState("vasquez");
   const [roomId, setRoomId] = useState("");
   const [inviteCode, setInviteCode] = useState("");
-  return <section className="coop-panel" aria-labelledby="coop-entry-title">
+  return <section className="coop-panel coop-entry" aria-labelledby="coop-entry-title">
+    <StationLink seats={SEATS} selected={seatId} />
+    <div>
     <h2 id="coop-entry-title">Assemble your crew</h2>
     <p>Share one mission with friends. Unclaimed seats are flown by AI, with each turn advanced by your crew.</p>
     <div className="coop-actions">
@@ -43,6 +46,7 @@ function EntryForm({ busy, onEnter }) {
       </> : null}
       <button className="coop-primary" disabled={busy}>{busy ? "Connecting…" : mode === "create" ? "Create private room" : "Join crew"}</button>
     </form>
+    </div>
   </section>;
 }
 
@@ -203,7 +207,7 @@ export default function Multiplayer({ onBack, request = multiplayerRequest }) {
         <button onClick={() => void perform(`${roomPath}/leave`, {}, { onSuccess: () => { remember(null); setRoom(null); setConnected(false); } })} disabled={busy}>Leave room</button>
       </section>
       <div className="coop-grid"><CrewRoster room={room} busy={busy || !connected || Boolean(credentials.pending)} onSeat={(seatId) => void perform(`${roomPath}/seat`, { seatId })} onStart={() => void perform(`${roomPath}/start`, {})} />
-        {room.status !== "lobby" ? <MissionConsole room={room} busy={busy || !connected} pending={credentials.pending} onCommand={sendCommand} onRetry={() => void sendCommand("", false, true)} /> : <section className="coop-panel"><h2>Preflight</h2><p>Invite your friends and claim crew seats. The host launches the mission when your party is ready. Empty seats remain AI crew.</p></section>}
+        {room.status !== "lobby" ? <MissionConsole room={room} busy={busy || !connected} pending={credentials.pending} onCommand={sendCommand} onRetry={() => void sendCommand("", false, true)} /> : <section className="coop-panel"><h2>Preflight</h2><StationLink seats={SEATS} room={room} connected={connected} /><p>Invite your friends and claim crew seats. The host launches the mission when your party is ready. Empty seats remain AI crew.</p></section>}
         <CrewChat room={room} busy={busy || !connected || Boolean(credentials.pending)} onChat={(text) => perform(`${roomPath}/chat`, { text })} />
       </div>
     </> : <section className="coop-panel"><h2>Restoring your mission</h2><p>Your room key is saved in this browser. Mission control will restore the shared state when connected.</p><button onClick={() => setReconnect((value) => value + 1)} disabled={busy}>Reconnect</button><button onClick={() => { remember(null); setRoom(null); }}>Forget saved membership</button></section>}

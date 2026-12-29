@@ -1,3 +1,4 @@
+import FieldView from "../components/FieldView.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ActionInput from "../components/ActionInput.jsx";
 import { createBotAction } from "../game/botTurns.js";
@@ -319,6 +320,7 @@ export default function ArtemisLost({
       <div className="app-grid">
         <div className="app-grid__narration">
           <NarrationPanel
+            fieldView={<FieldView world={ws} danger={uiState.dangerLevel} />}
             text={narration}
             eventLog={ws.eventLog}
             uiState={uiState}

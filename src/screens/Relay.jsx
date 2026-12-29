@@ -1,33 +1,8 @@
 import React,{useState} from "react";
 import './relay.css';
 
-function Traverse({state}) {
- const points = [[70,135],[220,57],[384,126],[530,72]];
- const track = [0,...state.log.map(e=>sites.indexOf(e.name)).filter(i=>i>=0)];
- return <svg viewBox="0 0 600 200" className="traverse" aria-label={'Traverse: '+track.map(i=>sites[i]).join(' to ')} role="img">
-   <defs>
-    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-     <path d="M30 0H0V30" stroke="#244252" fill="none"/>
-    </pattern>
-   </defs>
-   <rect width="600" height="200" fill="url(#grid)"/>
-   {[[28,15,100],[302,192,88],[490,58,148],[170,132,35],[325,14,58]].map(([x,y,r])=>
-    <g key={x} transform={`translate(${x},${y}) scale(1,.69)`}>
-     {Array.from({length:13},(_,i)=>
-      <polygon key={i} fill="none" stroke="#356073" opacity=".58" points={Array.from({length:101},(_,j)=>{
-       const t=j*Math.PI/50, d=(r-i*r/17)*(1+.1*Math.sin(4*t+x)+.045*Math.cos(9*t+i*.1)+.017*Math.sin(23*t));
-       return [Math.cos(t)*d,Math.sin(t)*d].join(',')
-      }).join(' ')}/>)}
-    </g>)}
-   <polyline points={points.join(' ')} fill="none" stroke="#80a4b3" strokeDasharray="5 6"/>
-   <polyline points={track.map(i=>points[i]).join(' ')} fill="none" stroke="#75f3d6" strokeWidth="3"/>
-   {points.map(([x,y],i)=><g key={i} transform={`translate(${x},${y})`} fill={state.loc===i?'#ffc47b':'#d6edf7'}>
-    {state.loc===i&&<circle r="17" fill="none" stroke="currentColor" className="ping"/>}
-    <circle r="7" stroke="#07141c" strokeWidth="3"/>
-    <text y={i%2?-24:38} textAnchor="middle" fontSize="19" fontWeight="bold" stroke="#07141c" strokeWidth="6" paintOrder="stroke">{sites[i].toUpperCase()}</text>
-   </g>)}
- </svg>
-}
+import Traverse from "../components/Traverse.jsx";
+
 const sites=['Lander','Ridge','Depot','Crater'];
 export const start={loc:0,o2:100,power:74,comms:16,patch:false,cell:false,signal:false,delay:0,log:[],end:''};
 export function actions(s){
@@ -73,7 +48,7 @@ export default function Relay({exit}){
  <header><span>ARTEMIS LOST　/　REMASTERED</span><button aria-pressed={audio} onClick={()=>{if(!audio)chirp();sound(!audio)}}>Audio {audio?'on':'off'}</button>{exit&&<button onClick={exit}>Menu</button>}</header>
 
  <h1>Dark side relay</h1>
- <Panel systems={s}/><div className="station"><section><Traverse state={s}/>
+ <Panel systems={s}/><div className="station"><section><Traverse state={s} sites={sites}/>
  <div aria-live="polite"><h2>MET +{s.log.length*4} MIN　/　{sites[s.loc]}</h2>
  <p>{s.end||'Aim the relay at Ridge. Wait two orders for Earth’s fix, then enter the Crater shelter or launch from the sealed Lander.'}</p>
  <strong>{s.patch?'Hull sealed':'Leak −5 O₂ per order'}　·　{fix?'Earth: coordinates locked':s.delay?'Awaiting Earth · '+s.delay+' orders':'No fix'}</strong></div>
